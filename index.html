@@ -9,9 +9,9 @@
     <title>Заповедная поляна — уход за кожей</title>
     <link rel="icon" type="image/svg+xml" href="assets/pearl/favicon.svg" />
     <link rel="stylesheet" href="src/pearl.css?v=3" />
-    <link rel="stylesheet" href="src/lines.css?v=story1" />
+    <link rel="stylesheet" href="src/lines.css?v=story2" />
     <link rel="stylesheet" href="src/goods.css?v=2" />
-    <script defer src="src/pearl.js?v=story1"></script>
+    <script defer src="src/pearl.js?v=story2"></script>
     <script defer src="src/goods.js?v=3"></script>
     <link rel="stylesheet" href="src/sets.css?v=2" />
     <script defer src="src/collection.js?v=2"></script>
@@ -93,7 +93,10 @@
         ><button class="pause" onclick="toggle()" aria-label="Пауза"></button>
       </div>
     </main>
-    <section id="lines" class="lines" aria-label="Наши линейки"></section>
+    <section id="lines" class="lines" aria-labelledby="linesTitle">
+      <h2 id="linesTitle">Наши линейки</h2>
+      <div class="storyStack"></div>
+    </section>
     <section id="goods" aria-label="Подборки товаров">
       <div class="gtop">
         <div class="gTabs" role="tablist" aria-label="Подборки товаров">

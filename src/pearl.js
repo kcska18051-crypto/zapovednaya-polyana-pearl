@@ -85,7 +85,7 @@ function openLine(n) {
   );
 }
 
-const lines = q("#lines");
+const lines = q("#lines .storyStack");
 const stories = [
   [
     "Every Skin",
