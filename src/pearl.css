@@ -62,11 +62,19 @@ header {
   height: 13vh;
   z-index: 3;
 }
-header img {
-  width: 184px;
+.brandMark {
+  width: min(10.6svh, 102px);
+  aspect-ratio: 1;
+  overflow: hidden;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+}
+.brandMark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.92);
 }
 nav,
 aside {
@@ -321,8 +329,8 @@ input {
     height: 9svh;
     inset-inline: 5%;
   }
-  header img {
-    width: 143px;
+  .brandMark {
+    width: min(7.8svh, 82px);
   }
   .wide {
     display: none;
