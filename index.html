@@ -15,7 +15,7 @@
     <script defer src="src/goods.js?v=quick1"></script>
     <link rel="stylesheet" href="src/sets.css?v=quick1" />
     <script defer src="src/collection.js?v=quick1"></script>
-    <link rel="stylesheet" href="src/brand.css" />
+    <link rel="stylesheet" href="src/brand.css?v=pair1" />
     <link rel="stylesheet" href="src/header.css?v=5" />
     <script defer src="src/header.js?v=2"></script>
     <link rel="stylesheet" href="src/banner.css?v=side1" />
@@ -124,33 +124,10 @@
       <div class="setDots"></div>
     </section>
     <section id="brandStory" aria-labelledby="brandTitle">
-      <div class="brandSpread">
-        <div class="brandPortrait">
-          <img
-            src="assets/brand/portrait0.jpg"
-            loading="lazy"
-            decoding="async"
-            alt="Женщина наносит крем на щёку"
-          />
-        </div>
-        <div class="brandText">
-          <div class="brandIntro">О бренде</div>
-          <h2 id="brandTitle">Заповедная<br />поляна</h2>
-          <p>С заботой о зрелой коже</p>
-          <div class="brandBody">
-            Мы создаём косметику для ежедневного ухода за лицом. От лёгкого
-            тоника после умывания до питательного крема перед сном.
-          </div>
-          <button
-            class="brandRead"
-            aria-haspopup="dialog"
-            onclick="readStory()"
-          >
-            Подробнее о бренде
-          </button>
-        </div>
-      </div>
-    </section>
+<div class="introPair"><h2 id="brandTitle">О бренде</h2>
+<p>В «Заповедной поляне» мы создаём косметику для зрелой кожи. Формулы разрабатываем в собственной лаборатории, а средства выпускаем в Подмосковье. Каждый продукт проходит несколько этапов испытаний, в том числе с участием фокус-групп.</p>
+<button onclick="readStory()" aria-haspopup="dialog">Подробнее о бренде</button></div>
+<div class="pairPhotos"><img loading="lazy" decoding="async" src="assets/brand/portrait0.jpg" alt="Женщина наносит крем на щёку"><img loading="lazy" decoding="async" src="assets/brand/liposome-open.jpg" alt="Текстура крема в открытой баночке Liposome"></div></section>
     <div id="blog">
       <template shadowrootmode="open">
         <link rel="stylesheet" href="src/blog.css?v=2" />
