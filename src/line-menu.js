@@ -27,7 +27,7 @@
     (b) =>
       (b.onclick = () => {
         const i = Number(b.dataset.line);
-        if (i === 0) q("#selection").scrollIntoView();
+        if (i === 0 && q("#selection")) q("#selection").scrollIntoView();
         else if (i < 3) range(i);
         else
           openPanel(

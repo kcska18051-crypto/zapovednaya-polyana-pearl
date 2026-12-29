@@ -222,8 +222,8 @@
       pic.ontouchend = null;
       pic.ontouchstart = null;
       pic.onclick = a.querySelector(".quick").onclick = () => preview(p);
-      // «Подробнее» будет вести на детальную страницу, когда будет готов контент.
       a.lastChild.onclick = () => {
+        if (p.id === 2) return location.assign("toner.html");
         preview(p);
         document.querySelector("dialog .imageBox").classList.add("flip");
       };

@@ -205,9 +205,14 @@
     const pack = packFor(url);
     const el = document.createElement("div");
     el.className = "lineCard";
-    el.innerHTML = `<button class="linePhoto ${pack ? "single" : pair.length ? "client" : "official"}" aria-haspopup="dialog" aria-label="Быстрый просмотр — ${name}"><img loading="lazy" src="${pack ? "assets/" + pack : pair.length ? pic(pair[0]) : img}" alt="">${pair.length ? '<img loading="lazy" src="' + pic(pair[1]) + '" alt="">' : ""}<span class="quick">${window.productQuickView.eye}Быстрый просмотр</span></button><div class="lineName"><small>Liposome</small><h2>${name}</h2></div><strong>${money(price)}</strong><a class="lineDetail" href="${url}" aria-label="Подробнее — ${name}">Подробнее</a>`;
+    el.innerHTML = `<button class="linePhoto ${pack ? "single" : pair.length ? "client" : "official"}" aria-haspopup="dialog" aria-label="Быстрый просмотр — ${name}"><img loading="lazy" src="${pack ? "assets/" + pack : pair.length ? pic(pair[0]) : img}" alt="">${pair.length ? '<img loading="lazy" src="' + pic(pair[1]) + '" alt="">' : ""}<span class="quick">${window.productQuickView.eye}Быстрый просмотр</span></button><div class="lineName"><small>Liposome</small><h2>${name}</h2></div><strong>${money(price)}</strong><a class="lineDetail" href="${url.endsWith("/260400/") ? "toner.html" : url}" aria-label="Подробнее — ${name}">Подробнее</a>`;
     el.querySelector("button").onclick = () => preview(item);
     return el;
+  }
+  const related = q("#related");
+  if (related) {
+    for (const i of [3,2,6]) related.append(card(inventory[i]));
+    return;
   }
   function draw() {
     const items = inventory.slice();
