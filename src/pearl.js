@@ -74,7 +74,7 @@ const scenes = !lines ? [] : stories.map(([name, title, copy], index) => {
   el.innerHTML = `<div class="storyText"><h2>${name}</h2><h3>${title}</h3><p>${copy}</p><button aria-label="Смотреть серию ${name}">Смотреть серию</button></div>
  <img src="assets/lines/${photo}-story.${index===1?"svg":"png"}?v=daylight" loading="lazy" alt="Средства серии ${name}">`;
   el.querySelector("button").onclick = () =>
-    inCatalog && name==="Liposome" ? location.assign("liposome.html") : openLine(library.findIndex(([label]) => label === name));
+    name==="Liposome" ? location.assign("liposome.html") : openLine(library.findIndex(([label]) => label === name));
   lines.append(el);
   return el;
 });
@@ -91,7 +91,7 @@ function showStory(index) {
   scrollTo({ top: y, behavior: reducedStory.matches ? "instant" : "smooth" });
 }
 function range(j) {
-  if (!lines) return location.assign(j===0 ? "liposome.html" : "catalog.html#s"+[1,0,2][j]);
+  if (!lines || document.body.classList.contains("fullCollection")) return location.assign(j===0 ? "liposome.html" : "catalog.html#s"+[1,0,2][j]);
   showStory(stories.findIndex(([name]) => name === library[j][0]));
 }
 function updateStories() {
@@ -185,10 +185,7 @@ if (q("#frames")) q("#frames").innerHTML = slides
   )
   .join("");
 function details() {
-  openPanel(
-    "<h2>Тоник Liposome</h2>Тоник для лица во флаконе с распылителем. Найти на маркетплейсах" +
-      links("Liposome тоник"),
-  );
+  location.assign("toner.html");
 }
 function story() {
   openPanel(
