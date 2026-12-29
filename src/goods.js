@@ -61,23 +61,24 @@
   const grid = area.querySelector("#grid");
   const tabs = [...area.querySelectorAll("[role=tab]")];
 
-  function artwork({ pack, photo, photoFirst, id }) {
-    const main =
-      '<span class="beauty"><img src="assets/' + pack + '" alt=""></span>';
-    const other =
-      '<img class="' +
-      (photo ? "shot" : "zoomed") +
-      '" src="assets/' +
-      (photo || pack) +
-      '" alt="">';
+  function artwork({ id }) {
+    const pair = [
+      [308, 310],
+      [183, 185],
+      [324, 323],
+      [290, 291],
+      ["h2", "h19"],
+      ["h6", "h21"],
+      ["h0", "h20"],
+      [296, 298],
+    ][id];
+    const url = (n) => "assets/goods/photo-" + n + ".jpg";
     return (
-      '<span class="imageBox sku' +
-      id +
-      '"><span class="view front">' +
-      (photoFirst ? other : main) +
-      '</span><span class="view back">' +
-      (photoFirst ? main : other) +
-      '</span><span class="pages" aria-hidden="true"><i></i><i></i></span></span>'
+      '<span class="imageBox"><span class="view front"><img class="shot" src="' +
+      url(pair[0]) +
+      '"></span><span class="view back"><img class="shot" src="' +
+      url(pair[1]) +
+      '"></span></span>'
     );
   }
   function bindPic(box, modal = false) {
@@ -157,33 +158,105 @@
     bindPic(dialog.querySelector(".imageBox"), true);
     dialog.querySelector("button").focus({ preventScroll: true });
   }
-  function render(index) {
-    tabs.forEach((tab, i) => {
-      tab.setAttribute("aria-selected", i === index);
-      tab.tabIndex = i === index ? 0 : -1;
+  let offset = 0,
+    group = 0;
+  const eye =
+    '<svg width="18" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10Q12 -6 23 10Q12 26 1 10Z"/><circle cx="12" cy="10" r="3.5"/></svg>';
+  const dots = Array.from({ length: 4 }, (_, i) => {
+    let dot = document.createElement("button");
+    dot.setAttribute("aria-label", "Позиция " + (i + 1) + " из 4");
+    dot.onclick = () => draw(i - offset);
+    area.querySelector(".goodsDots").append(dot);
+    return dot;
+  });
+  function draw(dir = 0) {
+    offset = (offset + dir + 4) % 4;
+    tabs.forEach((t, i) => t.setAttribute("aria-selected", i === group));
+    const outgoing = Array.from(grid.children).slice(0, 4);
+    const animate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    grid.setAttribute("aria-labelledby", tabs[group].id);
+    area.querySelector(".goodsDots").style.setProperty("--position", offset);
+    grid.replaceChildren();
+    dots.forEach((d, i) => d.setAttribute("aria-current", i === offset));
+    for (let i = 0; i < 4; i++) {
+      let p = products[group * 4 + ((i + offset) % 4)],
+        a = document.createElement("article");
+      a.className = "tile";
+      a.innerHTML =
+        '<div class="stage">' +
+        artwork(p) +
+        "<button class=quick>" +
+        eye +
+        "Быстрый просмотр</button></div><span class=brand>" +
+        p.brand +
+        "</span><span class=productName>" +
+        p.title +
+        "</span><strong>" +
+        p.price +
+        " ₽</strong><button class=more>Подробнее</button>";
+      if (p.brand === "Every Skin")
+        a.querySelector(".brand").style.color = "#285746";
+      const pic = a.querySelector(".imageBox");
+      bindPic(pic);
+      pic.ontouchend = null;
+      pic.ontouchstart = null;
+      pic.onclick = a.querySelector(".quick").onclick = () => preview(p);
+      a.lastChild.onclick = () => {
+        preview(p);
+        document.querySelector("dialog .imageBox").classList.add("flip");
+      };
+      grid.append(a);
+    }
+
+    if (!animate) return;
+    const timing = { duration: 560, easing: "cubic-bezier(.22,.72,.2,1)" };
+    if (!dir) {
+      Array.from(grid.children).forEach((card, i) =>
+        card.animate(
+          [
+            { opacity: 0, transform: "translateY(12px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { ...timing, delay: i * 50 },
+        ),
+      );
+      return;
+    }
+    const width = grid.children[1].offsetLeft - grid.children[0].offsetLeft;
+    const shift = dir * width;
+    const slide = (el, from, to) =>
+      el.animate(
+        [
+          { transform: "translateX(" + from + "px)" },
+          { transform: "translateX(" + to + "px)" },
+        ],
+        timing,
+      );
+    Array.from(grid.children).forEach((card) => slide(card, shift, 0));
+    outgoing.forEach((card, i) => {
+      if (
+        i - dir >= 0 &&
+        i - dir < 4 &&
+        (grid.children[2].offsetWidth || i - dir < 2)
+      )
+        return;
+      if (!grid.children[i].offsetWidth) return;
+      card.inert = true;
+      Object.assign(card.style, {
+        position: "absolute",
+        left: i * width + "px",
+        top: 0,
+        width: grid.children[0].offsetWidth + "px",
+        height: "100%",
+      });
+      grid.append(card);
+      slide(card, 0, -shift).onfinish = () => card.remove();
     });
-    grid.setAttribute("aria-labelledby", tabs[index].id);
-    grid.replaceChildren(
-      ...products.slice(index * 4, index * 4 + 4).map((product, i) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "tile";
-        button.style.setProperty("--delay", i * 70 + "ms");
-        button.setAttribute("aria-haspopup", "dialog");
-        button.innerHTML =
-          artwork(product) +
-          '<span class="brand">' +
-          product.brand +
-          '</span><span class="productName">' +
-          product.title +
-          '</span><span class="gFoot"><strong>' +
-          product.price +
-          ' ₽</strong><span class="readMore">Подробнее</span></span>';
-        bindPic(button.querySelector(".imageBox"));
-        button.onclick = () => preview(product);
-        return button;
-      }),
-    );
+  }
+  function render(i) {
+    group = i;
+    offset = 0;
+    draw();
   }
   tabs.forEach((tab, index) => {
     tab.onclick = () => render(index);
@@ -195,6 +268,22 @@
       tabs[next].focus();
     };
   });
+  area.querySelectorAll(".goodsRail button").forEach((b, i) => {
+    b.innerHTML =
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" style="rotate:' +
+      i * 180 +
+      'deg"><path d="M21 12H3M11 4l-8 8 8 8"/></svg>';
+    b.onclick = () => draw(i ? 1 : -1);
+  });
+  let start;
+  grid.ontouchstart = (e) => (start = e.touches[0]);
+  grid.ontouchend = (e) => {
+    if (!start) return;
+    let t = e.changedTouches[0],
+      x = t.clientX - start.clientX;
+    if (Math.abs(x) > Math.max(32, Math.abs(t.clientY - start.clientY)))
+      draw(x < 0 ? 1 : -1);
+  };
   area.querySelector(".all").onclick = () => {
     openPanel('<h2>Все средства</h2><div class="catalogue"></div>');
     const list = document.querySelector("dialog .catalogue");
@@ -206,7 +295,7 @@
       list.append(button);
     }
   };
-  render(0);
+  draw();
   const observer = new IntersectionObserver(
     ([entry]) => {
       if (entry.isIntersecting) {
@@ -217,8 +306,8 @@
     { threshold: 0.06 },
   );
   observer.observe(grid);
-  window.productSearch = products.map(product => ({
+  window.productSearch = products.map((product) => ({
     label: product.brand + " · " + product.title,
-    open: () => preview(product)
+    open: () => preview(product),
   }));
 })();

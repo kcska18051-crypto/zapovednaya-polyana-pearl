@@ -419,7 +419,6 @@ dialog:has(.detail) {
   transform: none;
 }
 @media (max-width: 700px) {
-
   .gFoot {
     padding-top: 8px;
   }
@@ -457,4 +456,399 @@ dialog:has(.detail) > button {
     transition: none;
   }
 }
-.imageBox {display:block;}
+.imageBox {
+  display: block;
+}
+
+#goods {
+  background: #fcfaf5;
+}
+#goods {
+  padding: 4vw 6%;
+}
+#grid {
+  gap: 1.5vw;
+  margin-top: 2vw;
+}
+#goods .imageBox,
+.detail .imageBox {
+  border-radius: 0;
+  aspect-ratio: 0.94;
+  touch-action: pan-y;
+}
+.tile .pages {
+  display: none;
+}
+.imageBox .beauty {
+  background: linear-gradient(125deg, #f8f7f3, #eeece7);
+}
+.imageBox .beauty img {
+  height: 69%;
+  bottom: 15%;
+  rotate: 0deg;
+  filter: drop-shadow(9px 10px 6px #41271729);
+}
+.imageBox .beauty:before,
+.imageBox .beauty:after {
+  display: none;
+}
+.sku2 .beauty img {
+  height: 79%;
+  bottom: 11%;
+}
+.sku1 .beauty img,
+.sku3 .beauty img,
+.sku6 .beauty img {
+  height: 61%;
+}
+.quick {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+  font-size: 15px;
+  background: #f1f0e9;
+  transition: background 0.3s;
+}
+.quick:hover {
+  background: #e2e8dd;
+}
+.tile .brand {
+  margin: 17px 0 5px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #754254;
+}
+.tile .productName {
+  font: 550 clamp(18px, 1.45vw, 26px)/1.28 Manrope;
+  letter-spacing: -0.035em;
+  margin-bottom: 15px;
+}
+.tile strong {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: auto;
+}
+.more {
+  background: #19382e;
+  color: #fffdf7;
+  width: 100%;
+  padding: 13px 0;
+  border-radius: 30px;
+  margin-top: 14px;
+  font-size: 16px;
+}
+.more:hover {
+  background: #36594a;
+}
+nav.goodsRail {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 26px;
+}
+.goodsRail button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #19382e66;
+}
+.goodsRail button:hover {
+  background: #e9ece5;
+}
+@media (max-width: 760px) {
+  #goods {
+    padding: 32px 4%;
+  }
+  #grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+  }
+  #grid .tile:nth-child(n + 3) {
+    display: none;
+  }
+  #goods .gtop {
+    display: block;
+  }
+  #goods .gTabs {
+    gap: 20px;
+  }
+  #goods .gTabs button {
+    font-size: clamp(22px, 6.9vw, 34px);
+  }
+  #goods .all {
+    display: none;
+  }
+  #goods .imageBox {
+    aspect-ratio: 0.8;
+  }
+  .tile .quick {
+    font-size: 13px;
+    gap: 5px;
+    padding: 11px 0;
+  }
+  .tile .brand {
+    font-size: 12px;
+  }
+  .tile .productName {
+    font-size: 16px;
+    min-height: 3.85em;
+    margin-bottom: 10px;
+  }
+  .tile strong {
+    font-size: 18px;
+  }
+  .more {
+    font-size: 15px;
+    padding: 11px 0;
+  }
+}
+.tile .quick {
+  background: #f5f4ee;
+  color: #53645b;
+  font-size: 14px;
+  padding: 10px 0;
+}
+.quick svg {
+  width: 16px;
+}
+.tile .quick:hover,
+.tile .quick:focus-visible {
+  background: #e4ebe0;
+  color: #18392f;
+}
+#goods .imageBox,
+.detail .imageBox {
+  aspect-ratio: 1;
+}
+.shot {
+  object-fit: contain;
+  background: #ebebeb;
+}
+@media (max-width: 760px) {
+  .tile .quick {
+    font-size: 13px;
+    padding: 12px 0;
+  }
+  .tile .productName {
+    min-height: 0;
+  }
+}
+#goods .tile .quick {
+  align-self: center;
+  width: max-content;
+  padding: 4px 10px;
+  position: relative;
+  margin: 6px 0 0;
+  gap: 5px;
+  font-size: 13px;
+  background: #f3f2eb;
+  border-radius: 20px;
+  line-height: 18px;
+}
+#goods .tile .quick:after {
+  content: "";
+  position: absolute;
+  inset: -9px -4px;
+}
+#goods .quick svg {
+  width: 15px;
+}
+#goods .tile .quick:hover {
+  background: #e1e8db;
+}
+#goods .tile .brand {
+  margin-top: 12px;
+}
+
+.stage {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+#goods .stage .imageBox {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1/1.13;
+}
+.stage .shot {
+  object-position: center top;
+  background: #f1f1f1;
+}
+.stage .view:has([src*="photo-h"]) {
+  background: #ebebeb;
+}
+.stage .shot[src*="photo-h"] {
+  background: #ebebeb;
+  height: 84%;
+  top: 0;
+}
+@media (max-width: 760px) {
+  .stage .shot[src*="photo-h"] {
+    height: 80%;
+  }
+}
+#goods .tile .stage .quick {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  margin: 0;
+  background: transparent;
+  border: 1px solid #18392f55;
+  color: #30483f;
+  padding: 5px 13px;
+  transition: border-color 0.25s;
+}
+#goods .tile .stage .quick:hover {
+  border-color: #18392fa6;
+}
+@media (max-width: 760px) {
+  #goods .stage .imageBox {
+    aspect-ratio: 1/1.2;
+  }
+  #goods .tile .stage .quick {
+    bottom: 9px;
+    padding: 4px 7px;
+    font-size: clamp(11px, 3.25vw, 13px);
+    gap: 4px;
+  }
+}
+
+.goodsTrack {
+  position: relative;
+}
+.goodsTrack nav.goodsRail {
+  position: absolute;
+  top: 50%;
+  left: -5vw;
+  right: -5vw;
+  margin: 0;
+  transform: translateY(-50%);
+  justify-content: space-between;
+  pointer-events: none;
+}
+.goodsTrack .goodsRail button {
+  pointer-events: auto;
+  color: #18392f;
+  background: transparent;
+  border-color: #18392f59;
+}
+.goodsTrack .goodsRail button:hover {
+  border-color: #18392f;
+}
+.goodsDots {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+.goodsDots button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 34px;
+}
+.goodsDots button:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #19382e38;
+  transition: 0.3s;
+}
+.goodsDots button[aria-current="true"]:before {
+  background: #19382e;
+  transform: scale(1.2);
+}
+@media (max-width: 960px) {
+  .goodsTrack nav.goodsRail {
+    left: -3vw;
+    right: -3vw;
+  }
+  .goodsTrack .goodsRail button {
+    width: 34px;
+    height: 34px;
+  }
+  .goodsRail svg {
+    width: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .goodsTrack nav.goodsRail {
+    left: 5px;
+    right: 5px;
+    top: calc((92vw - 12px) * 0.28);
+  }
+  .goodsTrack .goodsRail button {
+    width: 29px;
+    height: 29px;
+    position: relative;
+  }
+  .goodsTrack .goodsRail button:before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+  .goodsDots {
+    margin-top: 10px;
+  }
+  .goodsDots button {
+    width: 20px;
+  }
+}
+
+#grid {
+  position: relative;
+  overflow: clip;
+  touch-action: pan-y;
+}
+@media (min-width: 761px) {
+  #grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+#goods .tile {
+  animation: none;
+}
+#goods .tile .more {
+  text-align: center;
+}
+.goodsDots {
+  position: relative;
+  width: max-content;
+  margin-inline: auto;
+}
+.goodsDots button[aria-current="true"]:before {
+  background: #19382e38;
+  transform: none;
+}
+.goodsDots:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  top: 50%;
+  width: 25%;
+  height: 9px;
+  background: radial-gradient(circle, #19382e 4px, transparent 4.5px);
+  transform: translate(calc(var(--position) * 100%), -50%);
+  transition: transform 0.56s var(--ease);
+}
+#goods .stage .quick:focus-visible,
+#goods .more:focus-visible {
+  outline: 2px solid #658175;
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .goodsDots:after,
+  #goods .tile .view {
+    transition: none;
+  }
+}
