@@ -176,6 +176,7 @@
     k.querySelectorAll("button").forEach((b) => (b.onclick = () => detail(j)));
   });
   sets.querySelector(".allSets").onclick=()=>{
+    if (!document.body.classList.contains("catalogPage")) return location.assign("catalog.html#bundles");
     openPanel('<h2>Все наборы</h2><div class="catalogue"></div>');
     groups.forEach(([line,title,count],i)=>{
       const item=document.createElement('button');

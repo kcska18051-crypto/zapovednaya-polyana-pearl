@@ -17,10 +17,23 @@
   side.addEventListener("click", (e) => {
     if (mobile.matches && list.contains(e.target)) toggle(false);
   });
-  q("[data-hits]").onclick = () => {
-    if (mobile.matches) toggle(false);
-    q("#goods").scrollIntoView({block:"start"});
-  };
+  let showingNew = false;
+  function openSelection(){
+    if(!["#goods","#new"].includes(location.hash)) return;
+    if(mobile.matches) toggle(false);
+    const goods = q("#goods");
+    showingNew = location.hash === "#new";
+    goods.dispatchEvent(new CustomEvent("collectionchange", {detail:location.hash==="#new"}));
+    goods.scrollIntoView({block:"start",behavior:"instant"});
+    markSection();
+  }
+  for(const [selector,hash] of [["[data-hits]","#goods"],["[data-new-products]","#new"]]){
+    q(selector).onclick=()=>{
+      if(location.hash!==hash) history.pushState(null,"",hash);
+      openSelection();
+    };
+  }
+  addEventListener("hashchange",openSelection);
   const names = ["Liposome", "Every Skin", "PDRN", "Ретинол", "Lifting Lux"];
   const track = q(".storyStack");
   all("[data-line]").forEach(
@@ -74,7 +87,7 @@
       const rect = el.getBoundingClientRect();
       return rect.top <= guide && rect.bottom > guide;
     });
-    const item = [lineItems[current], hits, bundles][section];
+    const item = [lineItems[current], showingNew ? q("[data-new-products]") : hits, bundles][section];
     if (item === active) return;
     active?.removeAttribute("aria-current");
     active = item;
@@ -94,6 +107,6 @@
   track.addEventListener("scroll", sync);
   new ResizeObserver(sync).observe(track);
   sync();
-  if(location.hash==="#new")q("[data-new-products]").click();
+  openSelection();
   if(/^#s[0-2]$/.test(location.hash))showStory(Number(location.hash.slice(2)));
 })();

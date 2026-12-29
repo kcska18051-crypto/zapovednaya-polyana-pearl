@@ -174,7 +174,7 @@
   });
   function fitCards(){
     const photo = grid.querySelector(".stage");
-    grid.parentElement.style.setProperty("--photo-center", photo.offsetHeight / 2 + "px");
+    grid.parentElement.style.setProperty("--photo-center", grid.offsetTop + photo.offsetHeight / 2 + "px");
     const step=grid.children[1].offsetLeft-grid.children[0].offsetLeft;
     Array.from(grid.children).slice(0,4).forEach((card,i)=>{
       card.inert=i*step+card.offsetWidth>grid.clientWidth+1;
@@ -319,9 +319,15 @@
       list.append(button);
     }
   }
-  area.querySelector(".all").onclick = () => showProducts("Все средства", products);
+  area.querySelector(".all").onclick = () => {
+    if (!tabs.length) return showProducts("Все средства", products);
+    location.assign("catalog.html" + (group ? "#new" : "#goods"));
+  };
   const newProducts = document.querySelector("[data-new-products]");
-  if (newProducts) newProducts.onclick = () => showProducts("Новинки", products.slice(4));
+  if (newProducts) area.addEventListener("collectionchange", e => {
+    area.querySelector("#topHits").textContent = e.detail ? "Новинки" : "Бестселлеры";
+    render(e.detail ? 1 : 0);
+  });
   draw();
   const observer = new IntersectionObserver(
     ([entry]) => {
