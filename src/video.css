@@ -1,9 +1,58 @@
-dialog:has(.videoCover) {width:min(92vw,720px);max-height:92dvh;padding:0;background:white;overflow:auto}
-dialog:has(.videoCover)>button {background:white;border-radius:50%;color:#18392f;z-index:2}
-.videoCover {text-align:center;color:#18392f}
-.videoCover img {width:100%;display:block;max-height:60dvh;object-fit:cover}
-.videoCover span {display:block;margin:22px auto 8px;font-size:14px;color:#607469}
-.videoCover h2 {font-size:clamp(22px,3vw,32px);line-height:1.15;margin:0;padding:0 24px 26px}
-@supports selector(:has(*)){html:has(dialog[open] .videoCover){overflow:hidden}}
-dialog:has(.videoCover)>button {position:absolute;top:10px;right:10px;width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:26px;line-height:1}
-dialog .videoCover h2 {text-wrap:balance}
+dialog:has(.videoCover) {
+  width: min(92vw, 51.75dvh, 1080px);
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #19382e;
+}
+dialog:has(.videoCover) > button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  background: white;
+  color: #18392f;
+  z-index: 2;
+  font-size: 26px;
+  line-height: 1;
+}
+.videoCover {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: left;
+  color: white;
+}
+.videoCover img, .videoCover::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.videoCover::after {
+  content: "";
+  background: linear-gradient(transparent 43%, rgb(10 30 22 / 90%));
+  z-index: -1;
+}
+.videoCover span { margin: 0 7% 2%; font-size: 4cqw; }
+dialog .videoCover h2 {
+  font: 500 7cqw/1.15 Manrope, sans-serif;
+  letter-spacing: -.03em;
+  color: inherit;
+  text-wrap: balance;
+  margin: 0 7% 10%;
+}
+html:has(dialog[open] .videoCover) { overflow: hidden }
