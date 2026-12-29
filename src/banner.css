@@ -698,18 +698,6 @@ header.finding .callBrand {
 header.lightInk .callBrand {
   filter: drop-shadow(0 1px 3px #24130477);
 }
-.slideCount {
-  position: absolute;
-  left: var(--margin);
-  bottom: 5%;
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
 @media (max-width: 1140px), (max-aspect-ratio: 1/1) {
   .callBrand span {
     display: none;
@@ -728,12 +716,6 @@ header.lightInk .callBrand {
   }
 }
 @media (max-width: 880px), (max-aspect-ratio: 1/1) {
-  .slideCount {
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 2.4svh;
-    font-size: 13px;
-  }
   main article {
     bottom: max(54px, 7.6svh);
   }
@@ -748,9 +730,6 @@ header.lightInk .callBrand {
 @media (max-height: 620px) and (orientation: portrait) {
   main article {
     bottom: 45px;
-  }
-  .slideCount {
-    bottom: 12px;
   }
 }
 
@@ -831,3 +810,10 @@ header.lightInk .callBrand {
     opacity: 0.95;
   }
 }
+
+.heroDots{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);display:flex;z-index:3}
+.heroDots button{display:grid;place-items:center;width:26px;height:40px;padding:0}
+.heroDots button:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;opacity:.48;box-shadow:0 0 3px #ffffff70;transition:opacity .4s,transform .4s}
+.heroDots button[aria-current=true]:before{opacity:1;transform:scale(1.25)}
+@media(max-width:880px),(max-aspect-ratio:1/1){.heroDots{bottom:1svh}}
+@media(prefers-reduced-motion:reduce){.heroDots button:before{transition:none}}

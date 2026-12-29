@@ -186,13 +186,17 @@ function story() {
     "<h2>Утро Татьяны</h2><p>Сначала открываю окно на кухне и ставлю чайник. Пока вода закипает, умываюсь и наношу дневной крем.</p><p>С годами я оставила на полке только то, чем пользуюсь каждый день. Так даже в спешке у меня есть пара минут для себя.</p>Демонстрационный фрагмент для блога",
   );
 }
+const heroDots = slides.map(({alt}, i) => {
+  const button = document.createElement("button");
+  button.setAttribute("aria-label", alt);
+  button.onclick = () => show(i);
+  q(".heroDots").append(button);
+  return button;
+});
 function show(n) {
   slide = n;
   q("main").dataset.s = n;
-  q(".slideCount").textContent =
-    String(n + 1).padStart(2, "0") +
-    " — " +
-    String(slides.length).padStart(2, "0");
+  heroDots.forEach((button, i) => button.setAttribute("aria-current", i === n));
   document.querySelectorAll(".scene").forEach((s, j) => {
     s.classList.toggle("current", n === j);
     s.inert = n !== j;
