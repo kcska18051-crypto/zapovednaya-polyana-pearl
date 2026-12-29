@@ -1,5 +1,5 @@
 .tonerPage :is(.catalogTitle, .catalogLayout) {
-  width: min(91.2%, 1480px);
+  width: 91.2%;
   margin: 24px auto 36px;
   display: block;
 }
@@ -312,4 +312,16 @@
  .railNav button{position:relative}
  .railNav button:has(svg){position:absolute;top:calc(22.8vw - 3px);transform:translateY(-50%);left:-7px}
  .railNav button:last-child{left:auto;right:-7px}
+}
+@media (min-width: 1700px) {
+  .info h1 { font-size: 3.3vw }
+  .suggest > h2 { font-size: 2.7vw }
+  .purchase strong { font-size: 1.9vw }
+  .purchase a, .info details p { font-size: 1.1vw }
+  .purchase a { padding-block: .85vw }
+  .info summary { font-size: 1.4vw; padding-block: 1vw }
+  .info summary:after { font-size: 1.5vw }
+  .meta, .trail, #read { font-size: 1vw }
+  .purchase { padding-block: 1.4vw }
+  .info details p { max-width: 70ch }
 }

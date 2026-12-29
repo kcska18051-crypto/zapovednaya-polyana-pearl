@@ -825,3 +825,7 @@ header.lightInk .callBrand {
     mask-image: linear-gradient(black 68%, transparent);
   }
 }
+@media (max-width: 310px) {
+  body > header .brandMark { width: 40px; height: 40px }
+  body > header .callBrand { width: 30px }
+}

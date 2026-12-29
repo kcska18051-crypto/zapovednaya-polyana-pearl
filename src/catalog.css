@@ -129,7 +129,7 @@
   #sectionsList > *, .sectionsToggle {transition:none}
 }
 .catalogBody main {
-  height: clamp(310px, 30vw, 600px);
+  height: max(310px, 30vw);
   min-height: 0;
 }
 .catalogBody main article {
@@ -141,7 +141,7 @@
   pointer-events: auto;
 }
 .catalogBody main article h2 {
-  font-size: clamp(32px, 3.35vw, 70px);
+  font-size: max(32px, 3.35vw);
   font-weight: 450;
   line-height: 1.04;
   letter-spacing: -0.055em;
@@ -445,4 +445,27 @@
  .fullCollection .catalogTitle{gap:12px;flex-wrap:wrap}
  .fullCollection .catalogTitle h1{font-size:clamp(21px,6.6vw,32px)}
  .fullCollection .catalogTitle .sectionsToggle{font-size:12px;gap:6px;padding-inline:9px}
+}
+@media (max-width: 1100px) {
+  .catalogBody #goods .tile .stage .quick,
+  .catalogBody .setQuick { font-size: clamp(11px, 3vw, 13px); padding-inline: 5px; gap: 3px }
+}
+@media (max-width: 320px) {
+  .catalogBody .fullGrid :is(#grid,#setRail) { grid-template-columns: 1fr }
+  .catalogBody main article { left: 17% }
+  .catalogBody main article .cta { padding-inline: 6px }
+}
+
+@media (max-width: 310px) {
+  .catalogPage header:not(.compact) .brandMark { width: 40px }
+  .catalogPage .catalogTitle { flex-wrap: wrap; gap: 8px }
+}
+@media (min-width: 2000px) {
+  .catalogBody main .cta { font-size: .9vw; padding: .65vw 1.2vw }
+  .catalogBody .catalogIntro { font-size: 1vw }
+}
+@media (max-width: 359px) {
+  .catalogBody .sortRow { flex-wrap: wrap; gap: 8px }
+  .catalogBody .sortRow select { max-width: 100% }
+  .catalogBody .modes { margin-left: auto }
 }
