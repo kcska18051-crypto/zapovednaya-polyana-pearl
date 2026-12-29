@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Заповедная поляна — уход за кожей</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="src/pearl.css" />
+    <link rel="stylesheet" href="src/lines.css" />
+    <link rel="stylesheet" href="src/goods.css" />
+    <script defer src="src/pearl.js"></script>
+    <script defer src="src/goods.js"></script>
+    <link rel="stylesheet" href="src/sets.css" />
+    <script defer src="src/collection.js"></script>
+    <link rel="stylesheet" href="src/brand.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <button aria-label="Меню" onclick="menu()">
+          <svg viewBox="0 0 24 24">
+            <path d="M0 6h24M0 12h24M0 18h24" />
+          </svg></button
+        ><button class="wide" onclick="catalog()">Каталог</button
+        ><button class="wide" onclick="about()">О бренде</button>
+      </nav>
+      <img src="assets/pearl/logo.png" alt="Заповедная поляна" />
+      <aside>
+        <button class="wide" onclick="shops()">Где купить</button
+        ><button aria-label="Поиск" onclick="catalog(true)">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="8" />
+            <path d="M16 16l7 7" />
+          </svg>
+        </button>
+      </aside>
+    </header>
+    <main aria-label="Главные баннеры">
+      <div class="scene first">
+        <div class="macro"></div>
+        <div class="photo">
+          <img
+            src="assets/pearl/2A2A8055.jpg"
+            fetchpriority="high"
+            alt="Every Skin — крем-гель для век, дневной и ночной кремы"
+          />
+        </div>
+      </div>
+      <div
+        class="scene spray"
+        role="img"
+        aria-label="Распыление тоника Liposome"
+      ></div>
+      <div class="scene blog" role="img" aria-label="Портрет на солнце"></div>
+      <article></article>
+      <div class="controls">
+        <button aria-label="Назад" onclick="go(-1)"></button><output></output
+        ><button aria-label="Вперёд" onclick="go(1)"></button
+        ><button class="pause" onclick="toggle()" aria-label="Пауза"></button>
+      </div>
+    </main>
+    <section id="lines" class="lines" aria-label="Наши линейки"></section>
+    <section id="goods" aria-label="Подборки товаров">
+      <div class="gtop">
+        <div class="gTabs" role="tablist" aria-label="Подборки товаров">
+          <button role="tab" aria-controls="grid" id="topHits">
+            Бестселлеры</button
+          ><button role="tab" aria-controls="grid" id="topNew">Новинки</button>
+        </div>
+        <button class="all" aria-haspopup="dialog">Все средства</button>
+      </div>
+      <div role="tabpanel" id="grid"></div>
+    </section>
+    <section id="bundles" aria-label="Наборы">
+      <div class="bundleHead">
+        <h2>Наборы</h2>
+        <div class="paging">
+          <button aria-label="Предыдущие наборы"></button
+          ><button aria-label="Следующие наборы"></button>
+        </div>
+      </div>
+      <div id="setRail"></div>
+      <div class="setDots"></div>
+    </section>
+    <section id="brandStory" aria-labelledby="brandTitle">
+      <div class="brandSpread">
+        <div class="brandPortrait">
+          <img
+            src="assets/brand/portrait0.jpg"
+            loading="lazy"
+            decoding="async"
+            alt="Женщина наносит крем на щёку"
+          />
+        </div>
+        <div class="brandText">
+          <div class="brandIntro">О бренде</div>
+          <h2 id="brandTitle">Заповедная<br />поляна</h2>
+          <p>С заботой о зрелой коже</p>
+          <div class="brandBody">
+            Мы создаём косметику для ежедневного ухода за лицом. От лёгкого
+            тоника после умывания до питательного крема перед сном.
+          </div>
+          <button
+            class="brandRead"
+            aria-haspopup="dialog"
+            onclick="readStory()"
+          >
+            Подробнее о бренде
+            <svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div id="blog">
+      <template shadowrootmode="open">
+        <link rel="stylesheet" href="src/blog.css" />
+        <section class="journal" aria-label="Блог">
+          <div class="spread">
+            <div class="photo">
+              <img
+                src="assets/blog/neck-care.jpg"
+                alt="Every Skin в руке у линии шеи"
+              />
+            </div>
+            <div class="lead">
+              <h3>Уход за кожей шеи</h3>
+              <p>
+                Стоит ли наносить крем для лица на шею? Разбираем пять частых
+                ошибок в уходе за шеей и зоной декольте.
+              </p>
+              <button class="read">
+                Читать статью<span
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M3 12H21M14 5L21 12L14 19" /></svg
+                ></span>
+              </button>
+            </div>
+          </div>
+          <div class="bar"><h2>Другие статьи</h2></div>
+          <div class="rail" aria-label="Материалы блога">
+            <button aria-label="Статья. Существует ли ботокс в баночке?">
+              <figure>
+                <img alt="" loading="lazy" src="assets/blog/cover-2.jpg" />
+              </figure>
+              <div class="cardtitle">
+                Существует ли ботокс в баночке?
+              </div></button
+            ><button aria-label="Видео скоро. Как наносить крем вокруг глаз">
+              <figure>
+                <img alt="" loading="lazy" src="assets/blog/cover-1.jpg" /><span
+                  class="play"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"
+                    /></svg
+                ></span>
+              </figure>
+              <div class="cardtitle">Как наносить крем вокруг глаз</div></button
+            ><button aria-label="Статья. Гиалуроновая кислота после 50 лет">
+              <figure>
+                <img alt="" loading="lazy" src="assets/blog/cover-4.jpg" />
+              </figure>
+              <div class="cardtitle">
+                Гиалуроновая кислота после 50 лет
+              </div></button
+            ><button
+              aria-label="Видео скоро. Как пользоваться сывороткой для лица"
+            >
+              <figure>
+                <img alt="" loading="lazy" src="assets/blog/cover-3.jpg" /><span
+                  class="play"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"
+                    /></svg
+                ></span>
+              </figure>
+              <div class="cardtitle">
+                Как пользоваться сывороткой для лица
+              </div></button
+            ><button aria-label="Статья. Что такое pH кожи и зачем нужен тоник">
+              <figure>
+                <img alt="" loading="lazy" src="assets/blog/cover-6.jpg" />
+              </figure>
+              <div class="cardtitle">
+                Что такое pH кожи и зачем нужен тоник
+              </div></button
+            ><button aria-label="Видео скоро. Когда наносить тоник">
+              <figure>
+                <img alt="" loading="lazy" src="assets/blog/cover-5.jpg" /><span
+                  class="play"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"
+                    /></svg
+                ></span>
+              </figure>
+              <div class="cardtitle">Когда наносить тоник</div>
+            </button>
+          </div>
+          <div class="arrows">
+            <button aria-label="Назад">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 12H3M10 5L3 12L10 19" />
+              </svg>
+            </button>
+            <div class="dots" aria-hidden="true"></div>
+            <button aria-label="Вперёд">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 12H21M14 5L21 12L14 19" />
+              </svg>
+            </button>
+          </div>
+          <div class="msg" role="status"></div>
+        </section>
+      </template>
+    </div>
+    <script defer src="src/blog.js"></script>
+    <dialog>
+      <button aria-label="Закрыть" onclick="this.parentNode.close()">×</button>
+      <div id="panel"></div>
+    </dialog>
+  </body>
+</html>
