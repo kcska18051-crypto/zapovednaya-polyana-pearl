@@ -110,7 +110,7 @@ const scenes = stories.map(([name, title, copy], index) => {
   el.setAttribute("aria-label", name);
   const photo = ["every", "liposome", "pdrn"][index];
   el.innerHTML = `<div class="storyText"><h2>${name}</h2><h3>${title}</h3><p>${copy}</p><button aria-label="Смотреть серию ${name}">Смотреть серию</button></div>
- <img src="assets/lines/${photo}-story.png" loading="lazy" alt="Средства серии ${name}">`;
+ <img src="assets/lines/${photo}-story.png?v=daylight" loading="lazy" alt="Средства серии ${name}">`;
   el.querySelector("button").onclick = () =>
     openLine(library.findIndex(([label]) => label === name));
   lines.append(el);
