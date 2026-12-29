@@ -84,10 +84,19 @@
     const video = i % 2 === 1;
     b.querySelector("figure").insertAdjacentHTML(
       "afterend",
-      "<small>" + (video ? "Видео · скоро" : "Статья") + "</small>",
+      "<small>" + (video ? "Видео" : "Статья") + "</small>",
     );
     b.insertAdjacentHTML("beforeend", "<p>" + descriptions[i] + "</p>");
-    if (video) b.disabled = true;
+    if (video) {
+      b.setAttribute("aria-haspopup","dialog");
+      b.onclick = () => {
+        openPanel('<div class="videoCover"><img alt=""><span>Место для видео</span><h2></h2></div>');
+        const cover = document.querySelector("#panel .videoCover");
+        cover.querySelector("img").src = b.querySelector("img").src;
+        cover.querySelector("h2").textContent = b.querySelector(".cardtitle").textContent.trim();
+        document.querySelector("dialog").scrollTop = 0;
+      };
+    }
     else b.onclick = () => window.open(urls[i / 2], "_blank", "noopener");
   });
   arrows.querySelectorAll("button").forEach((b, i) => {

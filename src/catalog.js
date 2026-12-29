@@ -1,4 +1,5 @@
 (() => {
+  if (document.body.classList.contains("fullCollection")) return;
   const side = q(".catalogSide"),
     list = q("#sectionsList"),
     mobile = matchMedia("(max-width:980px)");

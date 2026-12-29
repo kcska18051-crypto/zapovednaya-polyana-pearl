@@ -117,7 +117,7 @@
       start = null;
     };
     box.ontouchend = (e) => {
-      if (!start) return;
+      if (full || !start) return;
       const t = e.changedTouches[0],
         dx = t.clientX - start.clientX,
         dy = t.clientY - start.clientY;
@@ -164,7 +164,12 @@
   const eye =
     '<svg width="18" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10Q12 -6 23 10Q12 26 1 10Z"/><circle cx="12" cy="10" r="3.5"/></svg>';
   window.productQuickView = {preview, eye};
-  if (!area) return;
+  window.productSearch = products.map((product) => ({
+    label: product.brand + " · " + product.title,
+    open: () => preview(product),
+  }));
+  if (!area || (document.body.classList.contains("fullCollection") && !area.classList.contains("fullGrid"))) return;
+  const full = area.classList.contains("fullGrid");
   const dots = Array.from({ length: 4 }, (_, i) => {
     let dot = document.createElement("button");
     dot.setAttribute("aria-label", "Позиция " + (i + 1) + " из 4");
@@ -173,6 +178,7 @@
     return dot;
   });
   function fitCards(){
+    if (full) return;
     const photo = grid.querySelector(".stage");
     grid.parentElement.style.setProperty("--photo-center", grid.offsetTop + photo.offsetHeight / 2 + "px");
     const step=grid.children[1].offsetLeft-grid.children[0].offsetLeft;
@@ -199,8 +205,8 @@
     area.querySelector(".goodsDots").style.setProperty("--position", offset);
     grid.replaceChildren();
     dots.forEach((d, i) => d.setAttribute("aria-current", i === offset));
-    for (let i = 0; i < 4; i++) {
-      let p = products[group * 4 + ((i + offset) % 4)],
+    for (let i = 0; i < (full ? products.length : 4); i++) {
+      let p = products[full ? i : group * 4 + ((i + offset) % 4)],
         a = document.createElement("article");
       a.className = "tile";
       a.innerHTML =
@@ -302,26 +308,14 @@
   let start;
   grid.ontouchstart = (e) => (start = e.touches[0]);
   grid.ontouchend = (e) => {
-    if (!start) return;
+    if (full || !start) return;
     let t = e.changedTouches[0],
       x = t.clientX - start.clientX;
     if (Math.abs(x) > Math.max(32, Math.abs(t.clientY - start.clientY)))
       draw(x < 0 ? 1 : -1);
   };
-  function showProducts(title, items) {
-    openPanel('<h2>' + title + '</h2><div class="catalogue"></div>');
-    const list = document.querySelector("dialog .catalogue");
-    for (const product of items) {
-      const button = document.createElement("button");
-      button.textContent =
-        product.brand + " · " + product.title + " — " + product.price + " ₽";
-      button.onclick = () => preview(product);
-      list.append(button);
-    }
-  }
   area.querySelector(".all").onclick = () => {
-    if (!tabs.length) return showProducts("Все средства", products);
-    location.assign("catalog.html" + (group ? "#new" : "#goods"));
+    location.assign(tabs.length ? "catalog.html" + (group ? "#new" : "#goods") : "catalog.html?section=products");
   };
   const newProducts = document.querySelector("[data-new-products]");
   if (newProducts) area.addEventListener("collectionchange", e => {
@@ -339,8 +333,4 @@
     { threshold: 0.06 },
   );
   observer.observe(grid);
-  window.productSearch = products.map((product) => ({
-    label: product.brand + " · " + product.title,
-    open: () => preview(product),
-  }));
 })();

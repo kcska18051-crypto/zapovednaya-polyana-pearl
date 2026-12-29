@@ -106,6 +106,7 @@
     rail = sets.querySelector("#setRail"),
     dots = sets.querySelector(".setDots"),
     navBtns = sets.querySelectorAll(".paging button");
+  if (document.body.classList.contains("fullCollection") && !sets.classList.contains("fullGrid")) return;
   navBtns.forEach(button => {
     button.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>';
   });
@@ -175,16 +176,13 @@
   kits.forEach((k, j) => {
     k.querySelectorAll("button").forEach((b) => (b.onclick = () => detail(j)));
   });
-  sets.querySelector(".allSets").onclick=()=>{
-    if (!document.body.classList.contains("catalogPage")) return location.assign("catalog.html#bundles");
-    openPanel('<h2>Все наборы</h2><div class="catalogue"></div>');
-    groups.forEach(([line,title,count],i)=>{
-      const item=document.createElement('button');
-      item.textContent=line+' · '+title+' · '+count+' — '+prices[i];
-      item.onclick=()=>detail(i);
-      document.querySelector('dialog .catalogue').append(item);
-    })
-  };
+  if (sets.classList.contains("fullGrid")) {
+    sets.classList.add("shown");
+    return;
+  }
+  sets.querySelector(".allSets").onclick = () => location.assign(
+    document.body.classList.contains("catalogPage") ? "catalog.html?section=sets" : "catalog.html#bundles"
+  );
   const stride = () => kits[1].offsetLeft - kits[0].offsetLeft;
   const limit = () =>
     Math.ceil((rail.scrollWidth - rail.clientWidth - 1) / stride());

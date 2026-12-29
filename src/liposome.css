@@ -432,3 +432,13 @@ dialog .detail .fixedView .shot {
     height: 70%;
   }
 }
+
+#assortment[data-mode=list] .lineCard:last-child { border-bottom:0 }
+.rangePagination:empty {display:none}
+#selection:has(.rangePagination:empty){padding-bottom:28px}
+#assortment:not([data-mode=list]) .linePhoto img {
+  max-height:calc(97% - 46px);
+}
+@media(min-width:761px){
+ #assortment[data-mode=list] .linePhoto img {max-height:calc(97% - 42px)}
+}

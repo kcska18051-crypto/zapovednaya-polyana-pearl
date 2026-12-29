@@ -614,7 +614,7 @@
   cursor: default;
 }
 .journal .rail .play {
-  display: none;
+  display: grid;place-items:center;
 }
 .journal .stories .cardtitle {
   font: 550 clamp(18px, 1.45vw, 26px)/1.28 Manrope;
