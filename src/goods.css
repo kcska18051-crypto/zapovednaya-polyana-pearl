@@ -275,7 +275,7 @@ dialog:has(.detail) {
   padding: 26px;
   border-radius: 25px;
   color: #19382e;
-  background: #fffcf6;
+  background: #fff;
 }
 .detail {
   display: grid;

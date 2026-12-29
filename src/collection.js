@@ -174,6 +174,15 @@
   kits.forEach((k, j) => {
     k.querySelectorAll("button").forEach((b) => (b.onclick = () => detail(j)));
   });
+  sets.querySelector(".allSets").onclick=()=>{
+    openPanel('<h2>Все наборы</h2><div class="catalogue"></div>');
+    groups.forEach(([line,title,count],i)=>{
+      const item=document.createElement('button');
+      item.textContent=line+' · '+title+' · '+count+' — '+prices[i];
+      item.onclick=()=>detail(i);
+      document.querySelector('dialog .catalogue').append(item);
+    })
+  };
   const stride = () => kits[1].offsetLeft - kits[0].offsetLeft;
   const limit = () =>
     Math.ceil((rail.scrollWidth - rail.clientWidth - 1) / stride());
