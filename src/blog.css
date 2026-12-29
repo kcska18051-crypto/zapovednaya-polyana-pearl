@@ -579,5 +579,101 @@
   text-underline-offset: 5px;
 }
 @media (max-width: 360px) {
-  .journal .arrows { gap: 9px; }
+  .journal .arrows {
+    gap: 9px;
+  }
+}
+
+.journal .bar {
+  border-bottom: 1px solid #19382e28;
+  padding: 54px 0 10px;
+  margin-bottom: 26px;
+}
+.journal .bar h2 {
+  color: #19382e;
+  font: 500 clamp(24px, 2.45vw, 42px)/1.24 Manrope;
+  letter-spacing: -0.04em;
+}
+.stories {
+  position: relative;
+  margin-inline: calc(max(32px, 2vw) - 6vw);
+  color: #19382e;
+}
+.journal .stories .rail {
+  gap: 1.5vw;
+  padding: 0;
+  margin: 0;
+}
+.journal .stories .rail button {
+  flex: 0 0 22%;
+  text-align: left;
+  color: inherit;
+}
+.journal .rail button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.journal .rail .play {
+  display: none;
+}
+.journal .stories .cardtitle {
+  font: 550 clamp(18px, 1.45vw, 26px)/1.28 Manrope;
+  margin: 8px 0;
+  min-height: 2.56em;
+}
+.journal .stories p {
+  font: 450 16px/1.45 Manrope;
+  color: #43594f;
+}
+.journal .stories small {
+  display: block;
+  margin-top: 14px;
+  font: 550 13px Manrope;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.stories .arrows button {
+  position: absolute;
+  top: var(--mid);
+  background: white !important;
+  color: #18392e !important;
+  border-radius: 50% !important;
+  box-shadow: 0 3px 16px #18392e20;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  text-decoration: none !important;
+}
+.stories .arrows button:first-child {
+  left: -21px;
+}
+.stories .arrows button:last-child {
+  right: -21px;
+}
+.stories .arrows .dots i {
+  background: #19382e30;
+}
+.stories .arrows .dots i.on {
+  background: #19382e;
+}
+@media (max-width: 850px) {
+  .journal .stories {
+    margin: 0;
+  }
+  .journal .stories .rail button {
+    flex-basis: 65%;
+  }
+  .journal .stories .rail {
+    gap: 13px;
+  }
+  .stories .arrows button {
+    width: 35px;
+    height: 35px;
+  }
+  .stories .arrows button:first-child {
+    left: -12px;
+  }
+  .stories .arrows button:last-child {
+    right: -12px;
+  }
 }

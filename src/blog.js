@@ -9,7 +9,7 @@
   const arrows = root.querySelector(".arrows");
   const dots = arrows.querySelector(".dots");
   const msg = root.querySelector(".msg");
-  const small = matchMedia("(max-width:850px)");
+
   const reduced = matchMedia("(prefers-reduced-motion:reduce)");
   let timer;
   function notice(video) {
@@ -20,19 +20,23 @@
     timer = setTimeout(() => (msg.textContent = ""), 2700);
   }
   function jump() {
-    return (
-      (rail.children[1].offsetLeft - rail.children[0].offsetLeft) *
-      (small.matches ? 1 : 4)
-    );
+    return (rail.children[1].offsetLeft - rail.children[0].offsetLeft) * 1;
   }
   function update() {
+    arrows.style.setProperty(
+      "--mid",
+      rail.querySelector("figure").offsetHeight / 2 + "px",
+    );
     const max = rail.scrollWidth - rail.clientWidth;
     arrows.hidden = max <= 1;
     if (max <= 1 || rail.children.length < 2 || !jump()) return;
     const count = Math.ceil(max / jump()) + 1;
     if (dots.children.length !== count)
       dots.innerHTML = "<i></i>".repeat(count);
-    const page = Math.round((rail.scrollLeft / max) * (count - 1));
+    const page =
+      rail.scrollLeft >= max - 2
+        ? count - 1
+        : Math.round(rail.scrollLeft / jump());
     Array.from(dots.children).forEach((dot, i) =>
       dot.classList.toggle("on", i === page),
     );
@@ -41,6 +45,10 @@
   new ResizeObserver(update).observe(rail);
   root.querySelectorAll(".arrows button").forEach((button, i) => {
     button.onclick = () => {
+      arrows.style.setProperty(
+        "--mid",
+        rail.querySelector("figure").offsetHeight / 2 + "px",
+      );
       const max = rail.scrollWidth - rail.clientWidth;
       const x = rail.scrollLeft;
       const next = i
@@ -49,15 +57,45 @@
           : x + jump()
         : x <= 2
           ? max
-          : x - jump();
+          : (Math.ceil((x - 2) / jump()) - 1) * jump();
       rail.scrollTo({
         left: next,
         behavior: reduced.matches ? "instant" : "smooth",
       });
     };
   });
-  root.querySelectorAll(".read,.rail button").forEach((button) => {
+  root.querySelectorAll(".read").forEach((button) => {
     button.onclick = () => notice(!!button.querySelector(".play"));
+  });
+  const urls = [
+    "https://www.zapovednaya-polyana.ru/blog/zapovednaya-polyana-liposome/botoks-v-banochke-sushchestvuet/",
+    "https://www.zapovednaya-polyana.ru/blog/zapovednaya-polyana-liposome/pochemu-gialuronka-ne-rabotaet-posle-50-dermatolog-nazyvaet-realnuyu-prichinu/",
+    "https://www.zapovednaya-polyana.ru/blog/zapovednaya-polyana-liposome/ph-kozhi-i-proniknovenie-aktivov-kak-rabotaet-pravilnyy-tonik/",
+  ];
+  const descriptions = [
+    "Что означает «ботокс-эффект» на упаковке и при чём здесь пептиды.",
+    "Покажем наглядно, как распределить средство по коже век.",
+    "Почему после увлажняющей сыворотки может оставаться чувство сухости.",
+    "Разберём порядок ухода от очищения до нанесения крема.",
+    "Как связаны кислотность кожи и выбор тоника после умывания.",
+    "Покажем, на каком этапе утреннего и вечернего ухода нужен тоник.",
+  ];
+  [...rail.children].forEach((b, i) => {
+    const video = i % 2 === 1;
+    b.querySelector("figure").insertAdjacentHTML(
+      "afterend",
+      "<small>" + (video ? "Видео · скоро" : "Статья") + "</small>",
+    );
+    b.insertAdjacentHTML("beforeend", "<p>" + descriptions[i] + "</p>");
+    if (video) b.disabled = true;
+    else b.onclick = () => window.open(urls[i / 2], "_blank", "noopener");
+  });
+  arrows.querySelectorAll("button").forEach((b, i) => {
+    b.setAttribute("aria-label", b.textContent);
+    b.innerHTML =
+      '<svg style="width:22px;height:22px;rotate:' +
+      i * 180 +
+      'deg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M21 12H3M11 4l-8 8 8 8"/></svg>';
   });
   const observer = new IntersectionObserver(
     (entries) => {
