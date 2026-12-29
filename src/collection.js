@@ -136,11 +136,11 @@
   rail.innerHTML = groups
     .map(
       ([line, title, count, pack], j) =>
-        '<div class="kit"><div class="setPic"><button class="setOpen" aria-haspopup="dialog" aria-label="Подробнее — ' +
+        '<div class="kit"><div class="setPic"><button class="setOpen" aria-haspopup="dialog" aria-label="Быстрый просмотр — ' +
         title +
         '">' +
         displaySet(j, pack) +
-        '</button></div><div class="kitCaption"><div class="setLine">' +
+        '<span class="setQuick">'+'<svg width="18" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10Q12 -6 23 10Q12 26 1 10Z"/><circle cx="12" cy="10" r="3.5"/></svg>Быстрый просмотр</span></button></div><div class="kitCaption"><div class="setLine">' +
         line +
         '</div><button class="kitName">' +
         title +
@@ -166,11 +166,12 @@
         "</h2>" +
         '<strong class="priceSet">' + prices[j] + '</strong>' +
         listOf(j) +
-        '<div class="shopTitle">Найти набор на маркетплейсах</div>' +
+        '<div class="shopTitle">Найти набор на маркетплейсах</div><div class="marketRow">' +
         links("набор " + brand + " " + title) +
-        "</div></div>",
+        "</div></div></div>",
     );
   }
+  // «Подробнее» пока открывает состав, позже здесь будет ссылка на страницу набора.
   kits.forEach((k, j) => {
     k.querySelectorAll("button").forEach((b) => (b.onclick = () => detail(j)));
   });

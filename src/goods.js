@@ -149,9 +149,9 @@
         title +
         "</h2><strong>" +
         price +
-        ' ₽</strong><div class="shopTitle">Найти на маркетплейсах</div>' +
+        ' ₽</strong><div class="shopTitle">Найти на маркетплейсах</div><div class="marketRow">' +
         links(brand + " " + title) +
-        "</div></div>",
+        "</div></div></div>",
     );
     const dialog = document.querySelector("dialog");
     dialog.scrollTop = 0;
@@ -218,6 +218,7 @@
       pic.ontouchend = null;
       pic.ontouchstart = null;
       pic.onclick = a.querySelector(".quick").onclick = () => preview(p);
+      // «Подробнее» будет вести на детальную страницу, когда будет готов контент.
       a.lastChild.onclick = () => {
         preview(p);
         document.querySelector("dialog .imageBox").classList.add("flip");

@@ -596,3 +596,12 @@ dialog:has(.bundleDetail) > button {
 #bundles .allSets:is(:hover,:focus-visible){background:#edf2eb;border-color:#19382e}
 @media(max-width:760px){#bundles{display:flex;flex-direction:column}#bundles .bundleHead{display:contents}#bundles .bundleHead h2{align-self:flex-start;margin-bottom:10px}#bundles .allSets{order:3;align-self:center;margin-top:12px;min-height:44px}}
 dialog:has(.catalogue){background:#fff}
+
+.setQuick{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;white-space:nowrap;font:500 13px/18px Manrope,sans-serif;padding:5px 13px;border:1px solid #18392f66;color:#19382e;border-radius:30px;transition:border-color .25s}
+.setQuick svg{width:15px}
+.setOpen:hover .setQuick{border-color:#18392fad}
+dialog :is(.info,.setText) .shopTitle{text-align:center}
+dialog .marketRow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+dialog .marketRow a{display:flex;justify-content:center;align-items:center;min-height:44px;width:min(145px,calc(50% - 5px));padding:8px 4px;margin:0;font-size:15px}
+dialog .marketRow a:hover{background:#edf2eb}
+.setOpen .displaySet .flask{margin-bottom:clamp(12px,5cqw,22px)}
