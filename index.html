@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="src/brand.css" />
     <link rel="stylesheet" href="src/header.css?v=5" />
     <script defer src="src/header.js?v=2"></script>
-    <link rel="stylesheet" href="src/banner.css?v=soft2" />
+    <link rel="stylesheet" href="src/banner.css?v=arrows1" />
     <link rel="stylesheet" href="src/end.css" />
   </head>
   <body>
@@ -83,7 +83,15 @@
     <main aria-label="Главные баннеры">
       <div id="frames"></div>
       <article></article>
-      <span class="slideCount"></span>
+      <div class="slideNav" role="group" aria-label="Переключение баннеров">
+        <button type="button" aria-label="Предыдущий баннер" onclick="go(-1)">
+          <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M25 12H3m8-8-8 8 8 8"/></svg>
+        </button>
+        <span class="slideCount"></span>
+        <button type="button" aria-label="Следующий баннер" onclick="go(1)">
+          <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 12h22m-8-8 8 8-8 8"/></svg>
+        </button>
+      </div>
     </main>
     <section id="lines" class="lines" aria-labelledby="linesTitle">
       <h2 id="linesTitle">Наши линейки</h2>
