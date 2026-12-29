@@ -180,6 +180,7 @@
   new ResizeObserver(fitCards).observe(grid);
   function markTab(){
     const tab=tabs[group];
+    if (!tab) return;
     tab.parentElement.style.setProperty('--tab-left',tab.offsetLeft+'px');
     tab.parentElement.style.setProperty('--tab-width',tab.offsetWidth+'px');
   }
@@ -191,7 +192,7 @@
     tabs.forEach((t, i) => t.setAttribute("aria-selected", i === group));
     const outgoing = Array.from(grid.children).slice(0, 4);
     const animate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    grid.setAttribute("aria-labelledby", tabs[group].id);
+    if (tabs.length) grid.setAttribute("aria-labelledby", tabs[group].id);
     area.querySelector(".goodsDots").style.setProperty("--position", offset);
     grid.replaceChildren();
     dots.forEach((d, i) => d.setAttribute("aria-current", i === offset));
@@ -304,17 +305,20 @@
     if (Math.abs(x) > Math.max(32, Math.abs(t.clientY - start.clientY)))
       draw(x < 0 ? 1 : -1);
   };
-  area.querySelector(".all").onclick = () => {
-    openPanel('<h2>Все средства</h2><div class="catalogue"></div>');
+  function showProducts(title, items) {
+    openPanel('<h2>' + title + '</h2><div class="catalogue"></div>');
     const list = document.querySelector("dialog .catalogue");
-    for (const product of products) {
+    for (const product of items) {
       const button = document.createElement("button");
       button.textContent =
         product.brand + " · " + product.title + " — " + product.price + " ₽";
       button.onclick = () => preview(product);
       list.append(button);
     }
-  };
+  }
+  area.querySelector(".all").onclick = () => showProducts("Все средства", products);
+  const newProducts = document.querySelector("[data-new-products]");
+  if (newProducts) newProducts.onclick = () => showProducts("Новинки", products.slice(4));
   draw();
   const observer = new IntersectionObserver(
     ([entry]) => {

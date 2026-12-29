@@ -65,6 +65,7 @@ const stories = [
   ],
 ];
 const reducedStory = matchMedia("(prefers-reduced-motion:reduce)");
+const inCatalog = document.body.classList.contains("catalogPage");
 const scenes = stories.map(([name, title, copy], index) => {
   const el = document.createElement("section");
   el.id = "s" + index;
@@ -78,6 +79,11 @@ const scenes = stories.map(([name, title, copy], index) => {
   return el;
 });
 function showStory(index) {
+  if (inCatalog) {
+    lines.scrollTo({left:index*lines.clientWidth,behavior:reducedStory.matches?"instant":"smooth"});
+    q("#lines").scrollIntoView({block:"center",behavior:reducedStory.matches?"instant":"smooth"});
+    return;
+  }
   const y =
     lines.getBoundingClientRect().top +
     scrollY +
@@ -106,11 +112,13 @@ function fitStories() {
   );
   updateStories();
 }
-addEventListener("scroll", updateStories, { passive: true });
-addEventListener("resize", fitStories);
-reducedStory.addEventListener("change", fitStories);
-document.fonts.ready.then(fitStories);
-fitStories();
+if (!inCatalog) {
+  addEventListener("scroll", updateStories, { passive: true });
+  addEventListener("resize", fitStories);
+  reducedStory.addEventListener("change", fitStories);
+  document.fonts.ready.then(fitStories);
+  fitStories();
+}
 
 function schedule() {
   clearTimeout(timer);
@@ -133,7 +141,7 @@ const slides = [
       "Уход за лицом<br><em>Every Skin</em>",
       "Дневной и ночной кремы для зрелой кожи<br>и крем-гель для век",
       "Выбрать уход",
-      "catalog()",
+      inCatalog ? "range(1)" : "catalog()",
       "Every Skin",
     ],
   },
@@ -170,7 +178,7 @@ q("#frames").innerHTML = slides
       { style, file, mobile, alt },
       n,
     ) => `<div class="scene ${style}"><div class="photo"><picture>
-<source media="(max-width:880px),(max-aspect-ratio:1/1)" srcset="assets/home/${mobile}.png">
+<source media="${inCatalog ? "not all" : "(max-width:880px),(max-aspect-ratio:1/1)"}" srcset="assets/home/${mobile}.png">
 <img src="assets/home/${file}.png" alt="${alt}" fetchpriority="${n ? "low" : "high"}" draggable="false">
 </picture></div></div>`,
   )
@@ -202,7 +210,9 @@ function show(n) {
     s.inert = n !== j;
   });
   const [h, p, c, action, term] = slides[n].copy;
-  q("article").innerHTML =
+  if (inCatalog) {
+    q("article").innerHTML = `<h2>${h}</h2><button class="cta" onclick="${action}">${c}</button>`;
+  } else q("article").innerHTML =
     "<div class=copy><h1>" +
     h +
     "</h1><p>" +
@@ -215,7 +225,7 @@ function show(n) {
     (term ? "<div class=shops>" + links(term) + "</div>" : "") +
     "</div></div>";
   q("main").toggleAttribute("data-paused", paused);
-  q("header").classList.toggle("lightInk", n !== 0);
+  q("header").classList.toggle("lightInk", !inCatalog && n !== 0);
   schedule();
 }
 function go(d) {
@@ -260,6 +270,7 @@ function shops(s = "") {
 function about() {
   q("dialog").close();
   const target = q("#brandStory");
+  if (!target) return location.assign("index.html#brandStory");
   target.scrollIntoView({
     behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
       ? "instant"
@@ -275,7 +286,7 @@ const brandEntry = new IntersectionObserver(
   },
   { threshold: 0.08 },
 );
-brandEntry.observe(q("#brandStory"));
+if (q("#brandStory")) brandEntry.observe(q("#brandStory"));
 function readStory() {
   openPanel(
     '<div class="brandMore"><h2>Заповедная поляна</h2><p>Утром — крем с пептидами, вечером — питательный крем. А для тонкой кожи вокруг глаз в коллекции Every Skin есть отдельный крем-гель.</p><p>В Liposome можно выбрать тоник, сыворотку и кремы для лица. В PDRN — гоммаж для очищения кожи и лосьон.</p><button onclick="catalog()">Смотреть линейки</button></div>',
@@ -283,7 +294,7 @@ function readStory() {
 }
 function menu() {
   openPanel(
-    '<h2>Заповедная поляна</h2><button onclick="catalog()">Каталог</button><button onclick="about()">О бренде</button><button onclick="shops()">Где купить</button>',
+    '<h2>Заповедная поляна</h2><button onclick="location.assign(&quot;catalog.html&quot;)">Каталог</button><button onclick="about()">О бренде</button><button onclick="shops()">Где купить</button>',
   );
 }
 function catalog(search = false) {

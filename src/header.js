@@ -4,7 +4,7 @@
   const panel = header.querySelector("#findPanel");
   const input = panel.querySelector("input");
   const results = panel.querySelector(".findResults");
-  header.querySelector(".catalogTrigger").onclick = () => catalog();
+  header.querySelector(".catalogTrigger").onclick = () => location.assign("catalog.html");
   header.querySelector(".mobileMenu").onclick = () => menu();
   const entries = [
     ...library.map(([label], j) => ({ label, open: () => range(j) })),
