@@ -1,5 +1,5 @@
 main {
-  --hh: 13vh;
+  --hh: 0px;
   --margin: 5.55vw;
   --paper: #fcf9f2;
   --pine: #143d33;
@@ -28,7 +28,7 @@ main[data-s="2"] {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.95s ease-in-out;
+  transition: opacity 1.35s ease-in-out;
   pointer-events: none;
   overflow: hidden;
 }
@@ -85,45 +85,6 @@ main[data-s="2"] {
   to {
     scale: 1;
   }
-}
-.pick {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: 10%;
-  height: 54%;
-  transform: translate(-50%, -29%);
-  display: grid;
-  justify-content: center;
-  align-items: start;
-  z-index: 2;
-  outline-offset: 2px;
-}
-.pick svg {
-  width: clamp(30px, 2.5vw, 50px);
-  height: auto;
-  background: #fffdf1ed;
-  padding: 8px;
-  border-radius: 100%;
-  color: #143d33;
-  stroke-width: 1.25;
-  opacity: 0;
-  transition:
-    opacity 0.35s,
-    rotate 0.4s;
-}
-.first:has(.pick:hover) .pick svg,
-.first:focus-within .pick svg,
-.photo.active .pick svg {
-  opacity: 1;
-}
-.pick:hover svg,
-.pick[aria-pressed="true"] svg {
-  background: #134c3b;
-  color: white;
-}
-.pick[aria-pressed="true"] svg {
-  rotate: 45deg;
 }
 main article {
   position: absolute;
@@ -200,50 +161,9 @@ main article a {
   background: #2c604b;
   color: white;
 }
-.shops a:hover,
-.controls button:hover {
+.shops a:hover {
   background: #fffaf4;
   color: #153d33;
-}
-.controls {
-  position: absolute;
-  bottom: 6.45%;
-  left: var(--margin);
-  gap: 1.18vw;
-}
-.controls button {
-  width: clamp(40px, 3.38vw, 70px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
-  border-radius: 50%;
-  transition:
-    background 0.3s,
-    color 0.3s;
-}
-.controls button:first-child svg {
-  rotate: 180deg;
-}
-.controls button svg {
-  width: 49%;
-  stroke-width: 1.3;
-}
-.controls output {
-  font-size: clamp(13px, 1.04vw, 21px);
-  letter-spacing: 0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.controls output span {
-  opacity: 0.74;
-}
-.controls .pause {
-  border: none;
-  width: 40px;
-}
-.controls .pause svg {
-  width: 18px;
-  stroke-width: 1.75;
 }
 @keyframes reveal {
   from {
@@ -260,16 +180,13 @@ main article a {
   .shops a {
     padding-inline: 1.2vw;
   }
-  .controls {
-    bottom: 4%;
-  }
   .copy h1 {
     font-size: 5.1vw;
   }
 }
 @media (max-width: 880px), (max-aspect-ratio: 1/1) {
   main {
-    --hh: 13vh;
+    --hh: 0px;
   }
 
   main {
@@ -355,26 +272,6 @@ main article a {
   }
   .shops a {
     gap: 4px;
-  }
-  .controls {
-    bottom: 21px;
-    left: 50%;
-    transform: translateX(-50%);
-    gap: 18px;
-    white-space: nowrap;
-  }
-  .controls button {
-    width: 39px;
-  }
-  .controls .pause {
-    position: absolute;
-    left: calc(100% + 8px);
-  }
-  .controls output {
-    font-size: 13px;
-  }
-  .pick svg {
-    width: 30px;
   }
 }
 @media (max-width: 365px) {
@@ -525,24 +422,6 @@ main[data-paused] .scene.current .photo {
       #160b0544 100%
     );
   }
-  .pick {
-    top: 25%;
-    left: 49.6%;
-    width: 17.5%;
-    height: 37%;
-    transform: translate(-50%, -36%);
-    align-items: center;
-  }
-  .pick:nth-of-type(1) {
-    left: 27.5%;
-    top: 32%;
-    height: 30%;
-  }
-  .pick:nth-of-type(3) {
-    left: 73.4%;
-    top: 29%;
-    height: 35%;
-  }
   main article {
     inset: auto 0 clamp(77px, 10svh, 110px);
     width: 100%;
@@ -579,18 +458,6 @@ main[data-paused] .scene.current .photo {
   .shops a {
     border-color: color-mix(in srgb, currentColor 75%, transparent);
   }
-  .controls {
-    bottom: clamp(17px, 2.8svh, 33px);
-  }
-  .controls button {
-    width: 41px;
-  }
-  .controls .pause {
-    left: calc(100% + 10px);
-  }
-  .controls output span {
-    opacity: 0.89;
-  }
 }
 @media (max-width: 375px), (max-height: 720px) and (orientation: portrait) {
   main article {
@@ -610,9 +477,6 @@ main[data-paused] .scene.current .photo {
   .shops a {
     padding-inline: 2.9vw;
   }
-  .controls {
-    bottom: 14px;
-  }
 }
 @media (min-width: 540px) and (max-aspect-ratio: 1/1) {
   .actions .cta,
@@ -621,9 +485,6 @@ main[data-paused] .scene.current .photo {
   }
   .copy h1 {
     font-size: clamp(46px, 7.2vw, 84px);
-  }
-  .controls button {
-    width: 48px;
   }
   .copy p {
     font-size: clamp(17px, 2.75vw, 25px);
@@ -661,7 +522,7 @@ main[data-paused] .scene.current .photo {
 }
 
 main {
-  margin-top: var(--hh);
+  margin-top: 0;
 }
 @media (max-aspect-ratio: 1/1) {
   main {
@@ -677,49 +538,12 @@ main .actions {
 main .shops {
   display: flex;
 }
-main .controls button:not(.pause) {
-  width: auto;
-  aspect-ratio: auto;
-  border: none;
-  border-radius: 0;
-  min-height: 44px;
-  font-size: clamp(14px, 1.1vw, 21px);
-  font-weight: 550;
-}
-main .controls button:hover {
-  background: transparent;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-main .controls .pause {
-  width: 44px;
-  height: 44px;
-}
-main .controls .pause:hover {
-  background: #ffffff26;
-}
 main .photo picture {
   display: block;
   width: 100%;
   height: 100%;
 }
-main .pick:focus-visible {
-  outline: 2px solid white;
-}
-main .pick[aria-pressed="true"] {
-  outline: 1px solid #fff9;
-  border-radius: 10px;
-}
 @media (max-width: 880px), (max-aspect-ratio: 1/1) {
-  main .controls {
-    gap: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  main .controls .pause {
-    position: static;
-  }
   main .actions {
     flex-wrap: wrap;
   }
@@ -739,7 +563,7 @@ main .pick[aria-pressed="true"] {
 }
 @media (min-width: 541px) and (max-aspect-ratio: 1/1) {
   main {
-    height: max(calc(100svh - var(--hh)), 130vw);
+    height: max(calc(100svh - var(--hh)), 146vw);
   }
   main .scene.first .photo {
     top: 25%;
@@ -753,30 +577,176 @@ main .pick[aria-pressed="true"] {
   main article {
     bottom: 78px;
   }
-  main .controls {
-    bottom: 15px;
-  }
 }
 @media (max-height: 620px) and (orientation: portrait) {
   main {
     height: max(510px, calc(100svh - var(--hh)));
-  }
-  main .controls {
-    bottom: 4px;
   }
   main article {
     bottom: 54px;
   }
 }
 @media (min-width: 881px) and (orientation: landscape) {
-  main .pick {
-    transform: translate(-50%, -24%);
-    height: 61%;
-  }
-  main .pick:nth-of-type(2) {
-    height: 71%;
-  }
 }
 main:not(.onscreen) .scene.current .photo {
   animation-play-state: paused;
+}
+
+header {
+  transition: color 0.7s ease;
+}
+header.lightInk {
+  color: #fffaf0;
+  text-shadow: 0 1px 5px #27150977;
+}
+header.lightInk nav button,
+header.lightInk aside > button {
+  text-shadow: inherit;
+  filter: drop-shadow(0 1px 3px #24130466);
+}
+header.lightInk .brandMark img {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 3px #321c1055);
+}
+header.lightInk #findPanel {
+  text-shadow: none;
+  color: #153d34;
+}
+main article {
+  top: 53%;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 880px) {
+  main {
+    --hh: 0px;
+  }
+  main article {
+    top: auto;
+    bottom: clamp(32px, 6svh, 68px);
+  }
+  main .scene.first .photo {
+    top: 0;
+    translate: -50% 0;
+  }
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(27, 15, 8, 0.46), transparent 21%);
+}
+.scene.first::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 244, 218, 0.61),
+    transparent 19%
+  );
+}
+header:not(.lightInk) .brandMark img {
+  filter: brightness(0.64);
+}
+header:not(.lightInk) aside > button {
+  color: #082d24;
+  text-shadow: 0 0 5px #fff5dd;
+}
+header.lightInk .brandMark img {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 4px #190c03);
+}
+@media (max-aspect-ratio: 1/1) {
+  .scene.story::before {
+    background: linear-gradient(180deg, rgba(36, 17, 7, 0.64), transparent 17%);
+  }
+}
+@media (min-width: 541px) and (max-aspect-ratio: 1/1) {
+  main .scene.first .photo {
+    top: 5%;
+    translate: -50% -5%;
+  }
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  header .brandMark {
+    width: 6.6svh;
+  }
+  header {
+    height: 8.1svh;
+  }
+}
+
+.callBrand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-left: 30px;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.callBrand svg {
+  width: 21px;
+  stroke-width: 1.55;
+}
+.callBrand:hover {
+  color: inherit;
+  opacity: 0.8;
+}
+header.finding .callBrand {
+  display: none;
+}
+header.lightInk .callBrand {
+  filter: drop-shadow(0 1px 3px #24130477);
+}
+.slideCount {
+  position: absolute;
+  left: var(--margin);
+  bottom: 5%;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+@media (max-width: 1140px), (max-aspect-ratio: 1/1) {
+  .callBrand span {
+    display: none;
+  }
+  .callBrand {
+    width: 44px;
+    margin-left: 15px;
+  }
+}
+@media (max-width: 950px), (max-aspect-ratio: 1/1) {
+  .callBrand {
+    margin: 0;
+  }
+  header:not(.finding) .mobileMenu {
+    justify-content: center;
+  }
+}
+@media (max-width: 880px), (max-aspect-ratio: 1/1) {
+  .slideCount {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 2.4svh;
+    font-size: 13px;
+  }
+  main article {
+    bottom: max(54px, 7.6svh);
+  }
+}
+@media (max-width: 375px) {
+  .callBrand,
+  header:not(.finding) .mobileMenu,
+  #findToggle {
+    width: 36px;
+  }
+}
+@media (max-height: 620px) and (orientation: portrait) {
+  main article {
+    bottom: 45px;
+  }
+  .slideCount {
+    bottom: 12px;
+  }
 }

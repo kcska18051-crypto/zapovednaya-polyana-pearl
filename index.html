@@ -11,14 +11,14 @@
     <link rel="stylesheet" href="src/pearl.css?v=home1" />
     <link rel="stylesheet" href="src/lines.css?v=aligned" />
     <link rel="stylesheet" href="src/goods.css?v=2" />
-    <script defer src="src/pearl.js?v=home1"></script>
+    <script defer src="src/pearl.js?v=soft2"></script>
     <script defer src="src/goods.js?v=3"></script>
     <link rel="stylesheet" href="src/sets.css?v=2" />
     <script defer src="src/collection.js?v=2"></script>
     <link rel="stylesheet" href="src/brand.css" />
     <link rel="stylesheet" href="src/header.css?v=5" />
     <script defer src="src/header.js?v=2"></script>
-    <link rel="stylesheet" href="src/banner.css" />
+    <link rel="stylesheet" href="src/banner.css?v=soft2" />
     <link rel="stylesheet" href="src/end.css" />
   </head>
   <body>
@@ -37,6 +37,15 @@
       </span>
       <aside>
         <button class="wide" onclick="shops()">Где купить</button
+        ><a
+          class="callBrand"
+          href="tel:+79255132406"
+          aria-label="Позвонить по номеру +7 925 513 24 06"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round">
+            <path
+              d="M7.5 3H4.8A1.8 1.8 0 0 0 3 5c.8 8.3 7.7 15.2 16 16a1.8 1.8 0 0 0 2-1.8v-2.7l-5-2.2-2 2a16 16 0 0 1-6.3-6.3l2-2z"
+            /></svg
+          ><span>+7 925 513 24 06</span></a
         ><button
           id="findToggle"
           aria-label="Поиск"
@@ -74,11 +83,7 @@
     <main aria-label="Главные баннеры">
       <div id="frames"></div>
       <article></article>
-      <div class="controls">
-        <button aria-label="Назад" onclick="go(-1)">Назад</button
-        ><output></output><button onclick="go(1)">Далее</button
-        ><button class="pause" onclick="toggle()" aria-label="Пауза"></button>
-      </div>
+      <span class="slideCount"></span>
     </main>
     <section id="lines" class="lines" aria-labelledby="linesTitle">
       <h2 id="linesTitle">Наши линейки</h2>

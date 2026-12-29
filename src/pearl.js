@@ -1,25 +1,4 @@
 const q = (s) => document.querySelector(s);
-let i = 0;
-const data = [
-  [
-    "Уход за лицом<br><em>Every Skin</em>",
-    "Дневной и ночной кремы для зрелой кожи<br>и крем-гель для век",
-  ],
-  [
-    "Крем-гель<br>для век",
-    "Блефаро крем-гель Every Skin<br>для кожи вокруг глаз",
-    52.3,
-    48,
-  ],
-  ["Пептидный<br>дневной крем", "Дневной уход за лицом<br>с пептидами", 65, 28],
-  [
-    "Ночной крем<br>для лица",
-    "Омолаживающий крем Every Skin<br>для вечернего ухода за кожей",
-    78.8,
-    37,
-  ],
-];
-const names = ["Вся серия", "Крем-гель для век", "Дневной крем", "Ночной крем"];
 let slide = 0,
   timer,
   paused = matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -140,30 +119,9 @@ function schedule() {
     !document.hidden &&
     visible &&
     !q("dialog").open &&
-    !i &&
     q("#findPanel").inert
   )
-    timer = setTimeout(() => go(1), 4800);
-}
-function toggle() {
-  if (i) {
-    i = 0;
-    show(0);
-    paused = false;
-  } else paused = !paused;
-  statusButton();
-  schedule();
-}
-function statusButton() {
-  q("main").toggleAttribute("data-paused", !!i || paused);
-  let b = q(".pause");
-  b.setAttribute("aria-label", paused || i ? "Продолжить" : "Пауза");
-  b.innerHTML =
-    '<svg viewBox="0 0 24 24">' +
-    (paused || i
-      ? '<path d="M7 4L20 12 7 20Z"/>'
-      : '<path d="M8 5v14M16 5v14"/>') +
-    "</svg>";
+    timer = setTimeout(() => go(1), 5000);
 }
 const slides = [
   {
@@ -171,7 +129,13 @@ const slides = [
     file: "every",
     mobile: "every-vertical",
     alt: "Every Skin — крем-гель для век, дневной и ночной кремы",
-    copy: [...data[0], "Выбрать уход", "catalog()", "Every Skin"],
+    copy: [
+      "Уход за лицом<br><em>Every Skin</em>",
+      "Дневной и ночной кремы для зрелой кожи<br>и крем-гель для век",
+      "Выбрать уход",
+      "catalog()",
+      "Every Skin",
+    ],
   },
   {
     style: "spray",
@@ -211,24 +175,6 @@ q("#frames").innerHTML = slides
 </picture></div></div>`,
   )
   .join("");
-data
-  .slice(1)
-  .forEach(([h, p, x, y], j) =>
-    q(".photo").insertAdjacentHTML(
-      "beforeend",
-      '<button aria-label="' +
-        names[j + 1] +
-        '" class=pick style="--x:' +
-        x +
-        "%;--y:" +
-        (y - 4) +
-        '%" onclick="product(i==' +
-        (j + 1) +
-        "?0:" +
-        (j + 1) +
-        ')"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></svg></button>',
-    ),
-  );
 function details() {
   openPanel(
     "<h2>Тоник Liposome</h2>Тоник для лица во флаконе с распылителем. Найти на маркетплейсах" +
@@ -240,28 +186,18 @@ function story() {
     "<h2>Утро Татьяны</h2><p>Сначала открываю окно на кухне и ставлю чайник. Пока вода закипает, умываюсь и наношу дневной крем.</p><p>С годами я оставила на полке только то, чем пользуюсь каждый день. Так даже в спешке у меня есть пара минут для себя.</p>Демонстрационный фрагмент для блога",
   );
 }
-function show(n, k = 0) {
+function show(n) {
   slide = n;
   q("main").dataset.s = n;
-  i = k;
-  let box = q(".photo");
-  box.classList.toggle("active", !!k);
-  if (k) box.dataset.n = k;
+  q(".slideCount").textContent =
+    String(n + 1).padStart(2, "0") +
+    " — " +
+    String(slides.length).padStart(2, "0");
   document.querySelectorAll(".scene").forEach((s, j) => {
     s.classList.toggle("current", n === j);
     s.inert = n !== j;
   });
-  document
-    .querySelectorAll(".pick")
-    .forEach((b, j) => b.setAttribute("aria-pressed", j + 1 === k));
-  let [h, p, c, action, term] = k
-    ? [
-        ...data[k].slice(0, 2),
-        "Все три средства",
-        "product(0)",
-        "Every Skin " + names[k],
-      ]
-    : slides[n].copy;
+  const [h, p, c, action, term] = slides[n].copy;
   q("article").innerHTML =
     "<div class=copy><h1>" +
     h +
@@ -274,16 +210,9 @@ function show(n, k = 0) {
     "</button>" +
     (term ? "<div class=shops>" + links(term) + "</div>" : "") +
     "</div></div>";
-  q("output").innerHTML =
-    String(n + 1).padStart(2, "0") +
-    "　<span>/　" +
-    String(slides.length).padStart(2, "0") +
-    "</span>";
-  statusButton();
+  q("main").toggleAttribute("data-paused", paused);
+  q("header").classList.toggle("lightInk", n !== 0);
   schedule();
-}
-function product(k) {
-  show(0, k);
 }
 function go(d) {
   show((slide + slides.length + d) % slides.length);
@@ -391,7 +320,7 @@ matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
   (e) => {
     if (e.matches) {
       paused = true;
-      statusButton();
+      q("main").toggleAttribute("data-paused", true);
       schedule();
     }
   },
