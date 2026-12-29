@@ -2,9 +2,9 @@
   background-color: #11332c;
   background-image:
     radial-gradient(
-      ellipse 58% 137% at 3% -8%,
-      rgba(165, 179, 122, 0.29),
-      rgba(122, 157, 112, 0.08) 54%,
+      ellipse 74% 155% at 3% -8%,
+      rgba(165, 179, 122, 0.52),
+      rgba(122, 157, 112, 0.17) 54%,
       transparent 84%
     ),
     linear-gradient(116deg, #1a4037 0%, #11332c 54%, #102f2a 83%, #153831 100%);
@@ -14,8 +14,8 @@
     background-image:
       radial-gradient(
         ellipse 114% 63% at 6% -6%,
-        rgba(165, 179, 122, 0.29),
-        rgba(122, 157, 112, 0.08) 59%,
+        rgba(165, 179, 122, 0.52),
+        rgba(122, 157, 112, 0.17) 59%,
         transparent 90%
       ),
       linear-gradient(
@@ -32,15 +32,21 @@
   display: block;
   color: #fffdf5;
   padding: clamp(55px, 5vw, 98px) 5.55vw 32px;
-  font-size: clamp(16px, 1.18vw, 23px);
+  font-size: clamp(16px, 1.12vw, 21px);
 }
+
 .endGrid {
   display: grid;
-  grid-template-columns: 1.12fr 0.77fr 0.94fr 1.55fr;
-  gap: 30px;
+  grid-template-columns: 1.1fr 0.78fr 0.95fr 1.46fr;
+  gap: 3vw;
+}
+.identity {
+  text-align: center;
+  justify-self: start;
 }
 .endLogo {
-  width: 96px;
+  width: clamp(122px, 9.6vw, 156px);
+  margin: -16px auto 19px;
   aspect-ratio: 1;
   overflow: hidden;
 }
@@ -50,107 +56,115 @@
   transform: scale(1.92);
   filter: brightness(0) invert(95%) sepia(11%) saturate(360%) hue-rotate(345deg);
 }
+
 #end section {
-  grid-row: span 2;
   display: flex;
-  align-items: start;
-  gap: 15px;
   flex-direction: column;
+  align-items: start;
+  gap: 14px;
 }
 #end h3 {
-  margin: 0 0 10px;
-  font-size: 0.69em;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: #d7e3ce;
+  margin: 0 0 9px;
+  font-size: 1.17em;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 #end a:hover,
 #end button:hover {
-  color: #dcebb4;
+  color: #e7f2bf;
 }
 #end :focus-visible {
   outline: 2px solid #fffbd9;
+  outline-offset: 3px;
 }
-.contacts a:first-of-type {
-  font-size: 1.76em;
-  letter-spacing: -0.05em;
-}
-.contacts span {
-  font-size: 0.91em;
-  color: #d9e3d9;
+.contacts {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .social {
   display: flex;
-  gap: 9px;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
 }
-.social button {
-  border: 1px solid #fff7;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
+.social > * {
   display: grid;
   place-items: center;
+  border: 1px solid #fff7;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
 }
 .social svg {
   fill: currentColor;
   stroke: none;
-  width: 18px;
+  width: 19px;
+  height: 19px;
+}
+.legal,
+.legal nav,
+.agency {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 .legal {
-  display: flex;
   justify-content: space-between;
-  margin-top: clamp(48px, 5vw, 88px);
-  border-top: 1px solid #fff3;
+  border-top: 1px solid #fff4;
+  margin-top: 44px;
   padding-top: 26px;
-  font-size: 0.85em;
+  font-size: 0.84em;
+  line-height: 1.45;
 }
-@media (max-width: 1050px) {
-  .endGrid {
-    gap: 18px;
-  }
-  .social {
-    gap: 5px;
-  }
-  .social button {
-    width: 35px;
-    height: 35px;
+.legal nav {
+  gap: 12px 22px;
+}
+.agency {
+  gap: 8px;
+}
+@media (max-width: 1280px) {
+  .legal nav {
+    order: -1;
+    width: 100%;
   }
 }
-@media (max-width: 850px) {
-  #end {
-    padding: 36px 6% 28px;
-  }
+@media (max-width: 980px) {
   .endGrid {
     grid-template-columns: 1fr 1fr;
     gap: 32px 12px;
   }
-  .endLogo {
-    width: 72px;
+  .identity,
+  .contacts {
     grid-column: 1/-1;
+  }
+  .identity {
+    justify-self: center;
+  }
+  .endLogo {
+    width: 110px;
+    margin: 0 auto 15px;
+  }
+  #end {
+    padding: 34px 6% 28px;
   }
   #end section {
-    grid-row: auto;
-    gap: 12px;
+    gap: 11px;
   }
-  .contacts,
-  .social {
-    grid-column: 1/-1;
-  }
-  .contacts a {
-    font-size: min(4.6vw, 17px);
-  }
-  .social {
-    gap: 12px;
-  }
-  .social button {
+  .social > * {
     width: 44px;
     height: 44px;
   }
-  .legal {
+  .legal,
+  .legal nav {
     flex-direction: column;
     align-items: start;
-    gap: 14px;
-    margin-top: 28px;
+  }
+  .legal {
+    margin-top: 30px;
+  }
+  .agency {
+    font-size: clamp(12px, 3vw, 14px);
   }
 }
