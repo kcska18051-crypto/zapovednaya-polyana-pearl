@@ -872,7 +872,11 @@ nav.goodsRail {
   .goodsTrack nav.goodsRail{top:39vw}
 }
 
-#grid .tile[inert]:not([style]) > :not(.stage), #grid .tile[inert]:not([style]) .quick {opacity:0}
+@media (min-width:961px) {
+  .goodsTrack {margin-inline:max(-4vw, 32px - 6vw)}
+}
+#goods .goodsTrack nav.goodsRail {top:var(--photo-center,50%)}
+
 #goods{overflow-x:clip}
 
 #goods .gTabs{position:relative;gap:clamp(20px,2vw,36px);width:fit-content}
