@@ -20,6 +20,8 @@
       backE: "assets/EverySkin-desktop.webp",
       backP: "assets/PDRN-desktop.webp",
     };
+  // Prices from the brand storefront, per set.
+  const prices = ["3 511 ₽","1 442 ₽","1 102 ₽","1 085 ₽","838 ₽","892 ₽"];
   const groups = [
     [
       L,
@@ -65,12 +67,14 @@
         [0, 75, 7, 11],
       ],
     ],
+    [E, "Дуэт крем-гелей для век", "2 средства", [[6,68,-12,18],[6,68,12,12]]],
+    [L, "Дуэт блефаро-кремов для век", "2 средства", [[1,67,-13,12],[1,67,12,19]]],
   ];
   // Chromium blocks external CSS image masks when previewing from file://.
   if (location.protocol === "file:")
     document.documentElement.classList.add("local-sets");
   function displaySet(i, group) {
-    const bg = files[["backL", "backE", "backE", "backP"][i]];
+    const bg = files[["backL", "backE", "backE", "backP", "backE", "backL"][i]];
     return (
       '<div class="displaySet s' +
       i +
@@ -124,6 +128,8 @@
     ],
     ["Дневной крем с пептидами", "Питательный ночной крем"],
     ["Укрепляющий дневной крем", "Моделирующий ночной крем"],
+    ["Крем-гель для век Every Skin — 2 флакона"],
+    ["Блефаро-крем-гель для век Liposome — 2 флакона"],
   ];
   const listOf = (j) =>
     "<ul>" + lists[j].map((t) => "<li>" + t + "</li>").join("") + "</ul>";
@@ -140,7 +146,7 @@
         title +
         '</button><div class="setFoot"><span>' +
         count +
-        '</span><button class="moreSet" aria-haspopup="dialog" aria-label="Подробнее — ' +
+        '</span><strong class="priceSet">' + prices[j] + '</strong><button class="moreSet" aria-haspopup="dialog" aria-label="Подробнее — ' +
         title +
         '">Подробнее</button></div></div></div>',
     )
@@ -158,6 +164,7 @@
         "</div><h2>" +
         title +
         "</h2>" +
+        '<strong class="priceSet">' + prices[j] + '</strong>' +
         listOf(j) +
         '<div class="shopTitle">Найти набор на маркетплейсах</div>' +
         links("набор " + brand + " " + title) +
@@ -169,9 +176,9 @@
   });
   const stride = () => kits[1].offsetLeft - kits[0].offsetLeft;
   const limit = () =>
-    Math.round((rail.scrollWidth - rail.clientWidth) / stride());
+    Math.ceil((rail.scrollWidth - rail.clientWidth - 1) / stride());
   const current = () =>
-    Math.max(0, Math.min(limit(), Math.round(rail.scrollLeft / stride())));
+    Math.max(0, Math.min(limit(), rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2 ? limit() : Math.round(rail.scrollLeft / stride())));
   function move(n) {
     rail.scrollTo({
       left: Math.min(limit(), Math.max(0, n)) * stride(),
@@ -183,6 +190,7 @@
   function progress() {
     let at = current(),
       max = limit();
+    sets.classList.toggle("fits",max===0);
     if (dots.childElementCount !== max + 1) {
       dots.replaceChildren();
       for (let j = 0; j <= max; j++) {

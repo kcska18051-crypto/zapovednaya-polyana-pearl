@@ -579,3 +579,14 @@ dialog:has(.bundleDetail) > button {
  #bundles .setLine{font-size:12px}
  #bundles .moreSet{font-size:15px;padding:11px 0}
 }
+
+@media(min-width:961px){
+ #setRail .kit{flex-basis:calc((100% - 3 * var(--gap))/4)}
+ #setRail .kit:last-child{scroll-snap-align:end}
+ #setRail:has(.kit:nth-child(5)) .kit{flex-basis:22%}
+}
+#bundles.fits .paging,#bundles.fits .setDots{display:none}
+.priceSet{font-weight:600;font-size:20px}
+.setFoot span{font-size:15px}
+
+#bundles .kit:nth-child(5) .setLine{color:#285746}
