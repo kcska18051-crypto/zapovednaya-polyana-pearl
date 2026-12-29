@@ -698,7 +698,7 @@ header.finding .callBrand {
 header.lightInk .callBrand {
   filter: drop-shadow(0 1px 3px #24130477);
 }
-.slideNav {
+.slideCount {
   position: absolute;
   left: var(--margin);
   bottom: 5%;
@@ -728,10 +728,10 @@ header.lightInk .callBrand {
   }
 }
 @media (max-width: 880px), (max-aspect-ratio: 1/1) {
-  .slideNav {
+  .slideCount {
     left: 50%;
     transform: translateX(-50%);
-    bottom: max(4px, 1svh);
+    bottom: 2.4svh;
     font-size: 13px;
   }
   main article {
@@ -749,31 +749,85 @@ header.lightInk .callBrand {
   main article {
     bottom: 45px;
   }
-  .slideNav {
-    bottom: 0;
+  .slideCount {
+    bottom: 12px;
   }
 }
 
 .slideNav button {
+  position: absolute;
+  top: calc(50% - 22px);
+  z-index: 2;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 50%;
+  background: transparent;
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
   color: inherit;
-  opacity: .67;
-  transition: opacity .25s ease, transform .25s ease;
+  opacity: 0.82;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.slideNav button:first-child {
+  left: clamp(6px, 1.45vw, 36px);
+}
+.slideNav button:last-child {
+  right: clamp(6px, 1.45vw, 36px);
+}
+@media (max-width: 1150px) and (min-width: 881px) and (orientation: landscape) {
+  main article {
+    left: 7vw;
+  }
+}
+@media (max-width: 880px), (max-aspect-ratio: 1/1) {
+  .slideNav button {
+    border: none;
+  }
+  .slideNav button::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid currentColor;
+    opacity: 0.65;
+    border-radius: 50%;
+  }
+  .slideNav button svg {
+    width: 18px;
+  }
 }
 .slideNav svg {
-  width: 26px;
+  width: 22px;
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.slideNav button:focus-visible, .slideNav button:active { opacity: 1; }
+.slideNav button:focus-visible,
+.slideNav button:active {
+  opacity: 1;
+}
 @media (hover: hover) {
-  .slideNav button:hover { opacity: 1; transform: translateX(3px); }
-  .slideNav button:first-child:hover { transform: translateX(-3px); }
+  .slideNav button:hover {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+  .slideNav button:first-child:hover {
+    transform: translateX(-3px);
+  }
 }
 @media (max-height: 620px) and (orientation: portrait) {
-  main article { bottom: 52px; }
+  main article {
+    bottom: 52px;
+  }
+}
+.slideNav button {
+  filter: drop-shadow(0 1px 2px #20170955);
+}
+@media (min-width: 881px) and (orientation: landscape) {
+  main[data-s="0"] .slideNav button:last-child {
+    color: #fffaf0;
+    opacity: 0.95;
+  }
 }
