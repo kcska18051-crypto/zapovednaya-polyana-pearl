@@ -44,15 +44,6 @@ let slide = 0,
   visible = false;
 
 const all = (sel) => [...document.querySelectorAll(sel)];
-let lastScroll = -500;
-addEventListener(
-  "scroll",
-  () => {
-    lastScroll = performance.now();
-    clearTimeout(wait);
-  },
-  { passive: true },
-);
 const library = [
   [
     "Liposome",
@@ -63,142 +54,8 @@ const library = [
   ["Every Skin", "Дневной и ночной кремы, крем-гель для век", "#344a2c", 1],
   ["PDRN", "Гоммаж-скатка и лосьон для лица", "#89564c", 2],
 ];
-const packFiles = {
-  2: "lines/liposome-toner.png",
-  9: "lines/liposome-serum.png",
-  11: "lines/liposome-jar.png",
-  4: "lines/every-night.png",
-  5: "lines/every-day.png",
-  6: "lines/every-eye.png",
-  pr0: "pearl/pr0.webp",
-  pr2: "pearl/pr2.webp",
-};
-const config = [
-  [
-    [2, 47, 82, 11],
-    [9, 28, 54, 8],
-    [11, 67, 30, 6],
-  ],
-  [
-    [5, 51, 80, 11],
-    [4, 30, 75, 8],
-    [6, 68, 53, 5],
-  ],
-  [
-    ["pr0", 42, 80, 12],
-    ["pr2", 61, 74, 6],
-  ],
-];
-const frame = (j) =>
-  '<div class="studio theme' +
-  j +
-  '"><div class="composition"><div class="aura"></div><div class="orbit"></div><b class="bead large"></b><b class="bead small"></b><b class="bead tiny"></b>' +
-  config[j]
-    .map(
-      ([key, x, h, y], k) =>
-        '<div class="pack item' +
-        k +
-        '" style="--x:' +
-        x +
-        "%;--h:" +
-        h +
-        "%;--y:" +
-        y +
-        '%"><span class="vial ' +
-        (typeof key === "string" ? key : "") +
-        '"><img alt="" src="' +
-        ("assets/" + packFiles[key]) +
-        '"></span></div>',
-    )
-    .join("") +
-  "</div></div>";
-const cta = (i) =>
-  '<button class="seriesLink" data-read="' +
-  i +
-  '" aria-label="Смотреть серию ' +
-  library[i][0] +
-  '">Смотреть серию</button>';
-const lines = q(".lines");
-lines.innerHTML =
-  '<div class="title"><h2>Наши линейки</h2><button class="all">Все средства</button></div><div class="showcase"><div class="stage">' +
-  library.map((l, i) => '<div class="layer">' + frame(i) + "</div>").join("") +
-  '</div><div class="choices">' +
-  library
-    .map(
-      ([title, sub, tone], i) =>
-        '<div class="choice" style="--tone:' +
-        tone +
-        '"><button class="linePick" aria-controls="detail' +
-        i +
-        '"><span class="mini"><img alt="" src="' +
-        [
-          "assets/pearl/toner.webp",
-          "assets/pearl/2A2A8055.jpg",
-          "assets/pearl/pr0.webp",
-        ][i] +
-        '"></span><span class="choiceText"><strong>' +
-        title +
-        "</strong><span>" +
-        sub +
-        '</span></span><span class="mark" aria-hidden="true"></span></button><div class="expand" id="detail' +
-        i +
-        '"><div><div class="inside"><div class="mobilePhoto">' +
-        frame(i) +
-        "</div>" +
-        cta(i) +
-        "</div></div></div></div>",
-    )
-    .join("") +
-  "</div></div>";
-const mobile = matchMedia("(max-width:760px)"),
-  choices = all(".choice"),
-  linePicks = all(".linePick"),
-  layers = all(".layer");
-let selected = 0,
-  wait;
-function choose(i) {
-  selected = i;
-  choices.forEach((row, j) => {
-    const on = i === j;
-    row.classList.toggle("active", on);
-    layers[j].classList.toggle("active", on);
-    linePicks[j].setAttribute("aria-expanded", on);
-    row.querySelector(".expand").inert = !on;
-  });
-  lines.dataset.series = i;
-  q(".stage").setAttribute("aria-label", library[i][0]);
-  q(".stage").setAttribute("role", "img");
-}
-linePicks.forEach((b, i) => {
-  b.onclick = () => {
-    clearTimeout(wait);
-    choose(i);
-  };
-  b.onkeydown = (e) => {
-    let k = ["ArrowDown", "ArrowUp"].indexOf(e.key);
-    if (k < 0) return;
-    e.preventDefault();
-    let next = (i + (k ? -1 : 1) + 3) % 3;
-    linePicks[next].focus({ preventScroll: true });
-    choose(next);
-  };
-  choices[i].onpointerenter = (e) => {
-    if (e.pointerType === "mouse" && !mobile.matches) {
-      clearTimeout(wait);
-      wait = setTimeout(() => {
-        if (performance.now() - lastScroll > 170) choose(i);
-      }, 190);
-    }
-  };
-  choices[i].onpointerleave = () => clearTimeout(wait);
-});
-all(".seriesLink").forEach(
-  (b) => (b.onclick = () => window.openLine(+b.dataset.read)),
-);
-choose(0);
-
 const products = [
-  ["Тоник", "Сыворотка", "Крем для шеи"],
+  ["Тоник", "Сыворотка", "Экспресс-маска", "Крем для шеи"],
   ["Крем-гель для век", "Дневной крем", "Ночной крем"],
   ["Гоммаж-скатка", "Лосьон для лица"],
 ];
@@ -227,15 +84,80 @@ function openLine(n) {
         .join(""),
   );
 }
-q(".all").onclick = () => openLine(-1);
+
+const lines = q("#lines");
+const stories = [
+  [
+    "Every Skin",
+    "Антивозрастной уход с эффектом ботокса",
+    "Дневной и ночной кремы для лица дополняют друг друга. Для нежной кожи вокруг глаз в серии есть отдельный крем-гель.",
+  ],
+  [
+    "Liposome",
+    "Лифтинг-уход с трипептидом меди",
+    "Тоник и сыворотка для ежедневного ухода за лицом. В дополнение к ним — экспресс-маска.",
+  ],
+  [
+    "PDRN",
+    "Очищение и уход за кожей лица",
+    "В серии два средства с PDRN. Гоммаж-скатка для мягкого отшелушивания и лосьон для ухода за кожей после очищения.",
+  ],
+];
+const reducedStory = matchMedia("(prefers-reduced-motion:reduce)");
+const scenes = stories.map(([name, title, copy], index) => {
+  const el = document.createElement("section");
+  el.id = "s" + index;
+  el.setAttribute("aria-label", name);
+  const photo = ["every", "liposome", "pdrn"][index];
+  el.innerHTML = `<div class="storyText"><h2>${name}</h2><h3>${title}</h3><p>${copy}</p><button aria-label="Смотреть серию ${name}">Смотреть серию</button></div>
+ <img src="assets/lines/${photo}-story.png" loading="lazy" alt="Средства серии ${name}">
+ <nav class="storyNav" aria-label="Линейки">${stories.map(([label], j) => `<a href="#s${j}" class="${j === index ? "on" : ""}" aria-label="${label}" ${j === index ? 'aria-current="true"' : ""}></a>`).join("")}</nav>`;
+  el.querySelector("button").onclick = () =>
+    openLine(library.findIndex(([label]) => label === name));
+  el.querySelectorAll("a").forEach(
+    (link, j) =>
+      (link.onclick = (e) => {
+        e.preventDefault();
+        showStory(j);
+      }),
+  );
+  lines.append(el);
+  return el;
+});
+function showStory(index) {
+  const y =
+    lines.getBoundingClientRect().top +
+    scrollY +
+    scenes.slice(0, index).reduce((sum, s) => sum + s.offsetHeight, 0);
+  scrollTo({ top: y, behavior: reducedStory.matches ? "instant" : "smooth" });
+}
 function range(j) {
-  choose(j);
-  lines.scrollIntoView({
-    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "instant"
-      : "smooth",
+  showStory(stories.findIndex(([name]) => name === library[j][0]));
+}
+function updateStories() {
+  const bounds = scenes.map((el) => el.getBoundingClientRect());
+  scenes.forEach((s, i) => {
+    const cover = bounds[i + 1]?.top ?? innerHeight;
+    s.inert =
+      cover < innerHeight * 0.48 && getComputedStyle(s).position === "sticky";
+    const t = Math.max(0, Math.min(1, bounds[i].top / innerHeight));
+    s.firstElementChild.style.transform = reducedStory.matches
+      ? "none"
+      : `translateY(${t * 70}px)`;
   });
 }
+function fitStories() {
+  scenes.forEach(
+    (s) =>
+      (s.style.position = s.offsetHeight > innerHeight + 1 ? "relative" : ""),
+  );
+  updateStories();
+}
+addEventListener("scroll", updateStories, { passive: true });
+addEventListener("resize", fitStories);
+reducedStory.addEventListener("change", fitStories);
+document.fonts.ready.then(fitStories);
+fitStories();
 
 function schedule() {
   clearTimeout(timer);
