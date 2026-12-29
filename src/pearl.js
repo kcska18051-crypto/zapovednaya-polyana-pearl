@@ -66,7 +66,7 @@ const stories = [
 ];
 const reducedStory = matchMedia("(prefers-reduced-motion:reduce)");
 const inCatalog = document.body.classList.contains("catalogPage");
-const scenes = stories.map(([name, title, copy], index) => {
+const scenes = !lines ? [] : stories.map(([name, title, copy], index) => {
   const el = document.createElement("section");
   el.id = "s" + index;
   el.setAttribute("aria-label", name);
@@ -74,7 +74,7 @@ const scenes = stories.map(([name, title, copy], index) => {
   el.innerHTML = `<div class="storyText"><h2>${name}</h2><h3>${title}</h3><p>${copy}</p><button aria-label="Смотреть серию ${name}">Смотреть серию</button></div>
  <img src="assets/lines/${photo}-story.png?v=daylight" loading="lazy" alt="Средства серии ${name}">`;
   el.querySelector("button").onclick = () =>
-    openLine(library.findIndex(([label]) => label === name));
+    inCatalog && name==="Liposome" ? location.assign("liposome.html") : openLine(library.findIndex(([label]) => label === name));
   lines.append(el);
   return el;
 });
@@ -91,6 +91,7 @@ function showStory(index) {
   scrollTo({ top: y, behavior: reducedStory.matches ? "instant" : "smooth" });
 }
 function range(j) {
+  if (!lines) return location.assign(j===0 ? "liposome.html" : "catalog.html#s"+[1,0,2][j]);
   showStory(stories.findIndex(([name]) => name === library[j][0]));
 }
 function updateStories() {
@@ -112,7 +113,7 @@ function fitStories() {
   );
   updateStories();
 }
-if (!inCatalog) {
+if (lines && !inCatalog) {
   addEventListener("scroll", updateStories, { passive: true });
   addEventListener("resize", fitStories);
   reducedStory.addEventListener("change", fitStories);
@@ -172,7 +173,7 @@ const slides = [
     ],
   },
 ];
-q("#frames").innerHTML = slides
+if (q("#frames")) q("#frames").innerHTML = slides
   .map(
     (
       { style, file, mobile, alt },
@@ -194,7 +195,7 @@ function story() {
     "<h2>Утро Татьяны</h2><p>Сначала открываю окно на кухне и ставлю чайник. Пока вода закипает, умываюсь и наношу дневной крем.</p><p>С годами я оставила на полке только то, чем пользуюсь каждый день. Так даже в спешке у меня есть пара минут для себя.</p>Демонстрационный фрагмент для блога",
   );
 }
-const heroDots = slides.map(({alt}, i) => {
+const heroDots = !q("#frames") ? [] : slides.map(({alt}, i) => {
   const button = document.createElement("button");
   button.setAttribute("aria-label", alt);
   button.onclick = () => show(i);
@@ -232,7 +233,7 @@ function go(d) {
   show((slide + slides.length + d) % slides.length);
 }
 document.addEventListener("visibilitychange", schedule);
-new IntersectionObserver(
+if (q("#frames")) new IntersectionObserver(
   ([e]) => {
     visible = e.intersectionRatio >= 0.4;
     q("main").classList.toggle("onscreen", visible);
@@ -361,6 +362,7 @@ all("#end [data-pending]").forEach(
       )),
 );
 q("dialog").onclose = schedule;
+if(q("#frames")) {
 show(0);
 let x, y;
 q("main").ontouchstart = (e) => {
@@ -387,3 +389,5 @@ window.onkeydown = (e) => {
   )
     go(e.key == "ArrowLeft" ? -1 : 1);
 };
+
+}

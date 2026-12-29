@@ -58,11 +58,12 @@
     id,
   }));
   const area = document.querySelector("#goods");
-  const grid = area.querySelector("#grid");
-  const tabs = [...area.querySelectorAll("[role=tab]")];
+  const grid = area?.querySelector("#grid");
+  const tabs = area ? [...area.querySelectorAll("[role=tab]")] : [];
 
-  function artwork({ id }) {
-    const pair = [
+  function artwork({ id, image, angles }) {
+    if (image && !angles?.length) return `<span class="imageBox fixedView"><span class="view front"><img class="shot" src="${image}" alt=""></span></span>`;
+    const pair = angles || [
       [308, 310],
       [183, 185],
       [324, 323],
@@ -155,13 +156,15 @@
     );
     const dialog = document.querySelector("dialog");
     dialog.scrollTop = 0;
-    bindPic(dialog.querySelector(".imageBox"), true);
+    if (!dialog.querySelector(".fixedView")) bindPic(dialog.querySelector(".imageBox"), true);
     dialog.querySelector("button").focus({ preventScroll: true });
   }
   let offset = 0,
     group = 0;
   const eye =
     '<svg width="18" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10Q12 -6 23 10Q12 26 1 10Z"/><circle cx="12" cy="10" r="3.5"/></svg>';
+  window.productQuickView = {preview, eye};
+  if (!area) return;
   const dots = Array.from({ length: 4 }, (_, i) => {
     let dot = document.createElement("button");
     dot.setAttribute("aria-label", "Позиция " + (i + 1) + " из 4");

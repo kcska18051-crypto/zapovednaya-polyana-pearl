@@ -27,7 +27,7 @@
     (b) =>
       (b.onclick = () => {
         const i = Number(b.dataset.line);
-        if (i < 3) range(i);
+        if (i===0) location.assign("liposome.html"); else if (i < 3) range(i);
         else
           openPanel(
             "<h2>" +
@@ -94,4 +94,6 @@
   track.addEventListener("scroll", sync);
   new ResizeObserver(sync).observe(track);
   sync();
+  if(location.hash==="#new")q("[data-new-products]").click();
+  if(/^#s[0-2]$/.test(location.hash))showStory(Number(location.hash.slice(2)));
 })();
