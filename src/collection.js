@@ -139,9 +139,7 @@
         count +
         '</span><button class="moreSet" aria-haspopup="dialog" aria-label="Подробнее — ' +
         title +
-        '">Подробнее ' +
-        arrow +
-        "</button></div></div></div>",
+        '">Подробнее</button></div></div></div>',
     )
     .join("");
   const kits = sets.querySelectorAll(".kit");
@@ -198,7 +196,6 @@
     navBtns[1].disabled = at === max;
   }
   navBtns.forEach((b, j) => {
-    b.innerHTML = arrow;
     b.onclick = () => move(current() + (j ? 1 : -1));
   });
   sets.addEventListener("keydown", (e) => {

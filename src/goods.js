@@ -178,9 +178,7 @@
           product.title +
           '</span><span class="gFoot"><strong>' +
           product.price +
-          ' ₽</strong><span class="readMore">Подробнее ' +
-          arrow +
-          "</span></span>";
+          ' ₽</strong><span class="readMore">Подробнее</span></span>';
         bindPic(button.querySelector(".imageBox"));
         button.onclick = () => preview(product);
         return button;

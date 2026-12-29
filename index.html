@@ -8,13 +8,13 @@
     />
     <title>Заповедная поляна — уход за кожей</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="src/pearl.css" />
+    <link rel="stylesheet" href="src/pearl.css?v=2" />
     <link rel="stylesheet" href="src/lines.css" />
-    <link rel="stylesheet" href="src/goods.css" />
-    <script defer src="src/pearl.js"></script>
-    <script defer src="src/goods.js"></script>
-    <link rel="stylesheet" href="src/sets.css" />
-    <script defer src="src/collection.js"></script>
+    <link rel="stylesheet" href="src/goods.css?v=2" />
+    <script defer src="src/pearl.js?v=2"></script>
+    <script defer src="src/goods.js?v=2"></script>
+    <link rel="stylesheet" href="src/sets.css?v=2" />
+    <script defer src="src/collection.js?v=2"></script>
     <link rel="stylesheet" href="src/brand.css" />
   </head>
   <body>
@@ -57,8 +57,8 @@
       <div class="scene blog" role="img" aria-label="Портрет на солнце"></div>
       <article></article>
       <div class="controls">
-        <button aria-label="Назад" onclick="go(-1)"></button><output></output
-        ><button aria-label="Вперёд" onclick="go(1)"></button
+        <button aria-label="Назад" onclick="go(-1)">Назад</button><output></output
+        ><button onclick="go(1)">Далее</button
         ><button class="pause" onclick="toggle()" aria-label="Пауза"></button>
       </div>
     </main>
@@ -78,8 +78,8 @@
       <div class="bundleHead">
         <h2>Наборы</h2>
         <div class="paging">
-          <button aria-label="Предыдущие наборы"></button
-          ><button aria-label="Следующие наборы"></button>
+          <button aria-label="Назад, предыдущие наборы">Назад</button
+          ><button aria-label="Далее, следующие наборы">Далее</button>
         </div>
       </div>
       <div id="setRail"></div>
@@ -109,14 +109,13 @@
             onclick="readStory()"
           >
             Подробнее о бренде
-            <svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7" /></svg>
           </button>
         </div>
       </div>
     </section>
     <div id="blog">
       <template shadowrootmode="open">
-        <link rel="stylesheet" href="src/blog.css" />
+        <link rel="stylesheet" href="src/blog.css?v=2" />
         <section class="journal" aria-label="Блог">
           <div class="spread">
             <div class="photo">
@@ -132,10 +131,7 @@
                 ошибок в уходе за шеей и зоной декольте.
               </p>
               <button class="read">
-                Читать статью<span
-                  ><svg viewBox="0 0 24 24">
-                    <path d="M3 12H21M14 5L21 12L14 19" /></svg
-                ></span>
+                Читать статью
               </button>
             </div>
           </div>
@@ -202,23 +198,15 @@
             </button>
           </div>
           <div class="arrows">
-            <button aria-label="Назад">
-              <svg viewBox="0 0 24 24">
-                <path d="M21 12H3M10 5L3 12L10 19" />
-              </svg>
-            </button>
+            <button>Назад</button>
             <div class="dots" aria-hidden="true"></div>
-            <button aria-label="Вперёд">
-              <svg viewBox="0 0 24 24">
-                <path d="M3 12H21M14 5L21 12L14 19" />
-              </svg>
-            </button>
+            <button>Далее</button>
           </div>
           <div class="msg" role="status"></div>
         </section>
       </template>
     </div>
-    <script defer src="src/blog.js"></script>
+    <script defer src="src/blog.js?v=2"></script>
     <dialog>
       <button aria-label="Закрыть" onclick="this.parentNode.close()">×</button>
       <div id="panel"></div>

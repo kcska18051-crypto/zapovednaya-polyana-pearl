@@ -565,3 +565,19 @@
 .journal .arrows button {
   border-color: transparent !important;
 }
+
+.journal .arrows button {
+  width: auto;
+  padding: 0 5px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 600;
+}
+.journal .arrows button:hover {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 360px) {
+  .journal .arrows { gap: 9px; }
+}

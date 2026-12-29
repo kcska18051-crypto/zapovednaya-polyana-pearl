@@ -1,5 +1,4 @@
-const q = (s) => document.querySelector(s),
-  arrow = '<svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>';
+const q = (s) => document.querySelector(s);
 let i = 0;
 const data = [
   [
@@ -39,9 +38,6 @@ data
         ')"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></svg></button>',
     ),
   );
-document
-  .querySelectorAll(".controls button:not(.pause)")
-  .forEach((b) => (b.innerHTML = arrow));
 let slide = 0,
   timer,
   paused = matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -121,7 +117,7 @@ const cta = (i) =>
   i +
   '" aria-label="Смотреть серию ' +
   library[i][0] +
-  '">Смотреть серию ↗</button>';
+  '">Смотреть серию</button>';
 const lines = q(".lines");
 lines.innerHTML =
   '<div class="title"><h2>Наши линейки</h2><button class="all">Все средства</button></div><div class="showcase"><div class="stage">' +
@@ -359,7 +355,6 @@ function links(s = "") {
         term +
         '">' +
         ["Wildberries", "Ozon"][j] +
-        arrow +
         "</a>",
     )
     .join("");
@@ -395,7 +390,7 @@ const brandEntry = new IntersectionObserver(
 brandEntry.observe(q("#brandStory"));
 function readStory() {
   openPanel(
-    '<div class="brandMore"><h2>Заповедная поляна</h2><p>Утром — крем с пептидами, вечером — питательный крем. А для тонкой кожи вокруг глаз в коллекции Every Skin есть отдельный крем-гель.</p><p>В Liposome можно выбрать тоник, сыворотку и кремы для лица. В PDRN — гоммаж для очищения кожи и лосьон.</p><button onclick="catalog()">Смотреть линейки →</button></div>',
+    '<div class="brandMore"><h2>Заповедная поляна</h2><p>Утром — крем с пептидами, вечером — питательный крем. А для тонкой кожи вокруг глаз в коллекции Every Skin есть отдельный крем-гель.</p><p>В Liposome можно выбрать тоник, сыворотку и кремы для лица. В PDRN — гоммаж для очищения кожи и лосьон.</p><button onclick="catalog()">Смотреть линейки</button></div>',
   );
 }
 function menu() {

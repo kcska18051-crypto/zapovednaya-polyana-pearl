@@ -249,8 +249,14 @@ p {
 .controls button:hover {
   background: #fffa;
 }
-.controls button:first-child {
-  transform: rotate(180deg);
+.controls button:not(.pause) {
+  transform: none;
+  width: auto;
+  padding: 0 6px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 600;
+  border: 0;
+  border-radius: 4px;
 }
 output {
   font-size: 15px;

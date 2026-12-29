@@ -339,13 +339,10 @@ dialog:has(.detail) {
     font-size: 19px;
   }
   .readMore {
-    font-size: 0;
-    gap: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid #17382766;
-    justify-content: center;
+    font-size: clamp(13px, 3.6vw, 16px);
+    min-height: 36px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .readMore svg {
     width: 16px;
@@ -422,10 +419,7 @@ dialog:has(.detail) {
   transform: none;
 }
 @media (max-width: 700px) {
-  .tile .readMore {
-    width: 36px;
-    height: 36px;
-  }
+
   .gFoot {
     padding-top: 8px;
   }
