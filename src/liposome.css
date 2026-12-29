@@ -262,16 +262,19 @@
   transform: translateY(-50%);
   width: 47%;
 }
-.heroCopy span {
-  font-size: clamp(14px, 1.5cqw, 24px);
-  font-weight: 500;
+.heroCopy h2, .heroCopy h3 {
+  font: inherit;
+  margin: 0;
+  line-height: 1.13;
 }
 .heroCopy h2 {
-  font:
-    italic 4.45cqw/1.08 Georgia,
-    serif;
-  letter-spacing: -0.05em;
-  margin: 1cqw 0 1.6cqw;
+  font-size: 4.45cqw;
+  letter-spacing: -0.045em;
+}
+.heroCopy h3 {
+  font-size: clamp(19px, 2.45cqw, 38px);
+  letter-spacing: -0.025em;
+  margin: 1.2cqw 0 1cqw;
 }
 .heroCopy p {
   font-size: clamp(15px, 1.7cqw, 27px);
@@ -344,8 +347,8 @@ dialog .detail .fixedView .shot {
   }
   .heroCopy h2 {
     font-size: clamp(26px, 7vw, 40px);
-    margin: 6px 0 10px;
   }
+  .heroCopy h3 { margin: 8px 0; }
   [data-mode="list"] .linePhoto {
     aspect-ratio: auto;
     display: flex;
