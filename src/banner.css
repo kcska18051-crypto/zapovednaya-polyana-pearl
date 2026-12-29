@@ -817,3 +817,11 @@ header.lightInk .callBrand {
 .heroDots button[aria-current=true]:before{opacity:1;transform:scale(1.25)}
 @media(max-width:880px),(max-aspect-ratio:1/1){.heroDots{bottom:1svh}}
 @media(prefers-reduced-motion:reduce){.heroDots button:before{transition:none}}
+
+.scene.story .photo img { object-fit: cover; object-position: 88% 38%; }
+@media (max-width:880px),(max-aspect-ratio:1/1) {
+  body:not(.catalogPage) main .scene.story .photo {
+    width: 100%; height: 79%; top: 0; translate: -50% 0;
+    mask-image: linear-gradient(black 68%, transparent);
+  }
+}

@@ -72,7 +72,7 @@ const scenes = !lines ? [] : stories.map(([name, title, copy], index) => {
   el.setAttribute("aria-label", name);
   const photo = ["every", "liposome", "pdrn"][index];
   el.innerHTML = `<div class="storyText"><h2>${name}</h2><h3>${title}</h3><p>${copy}</p><button aria-label="Смотреть серию ${name}">Смотреть серию</button></div>
- <img src="assets/lines/${photo}-story.png?v=daylight" loading="lazy" alt="Средства серии ${name}">`;
+ <img src="assets/lines/${photo}-story.${index===1?"svg":"png"}?v=daylight" loading="lazy" alt="Средства серии ${name}">`;
   el.querySelector("button").onclick = () =>
     inCatalog && name==="Liposome" ? location.assign("liposome.html") : openLine(library.findIndex(([label]) => label === name));
   lines.append(el);
@@ -161,8 +161,8 @@ const slides = [
   },
   {
     style: "story",
-    file: "morning",
-    mobile: "morning-vertical",
+    file: "morning-approved",
+    mobile: "morning-approved",
     alt: "Татьяна на утреннем солнце",
     copy: [
       "Утро<br><em>Татьяны</em>",
@@ -179,8 +179,8 @@ if (q("#frames")) q("#frames").innerHTML = slides
       { style, file, mobile, alt },
       n,
     ) => `<div class="scene ${style}"><div class="photo"><picture>
-<source media="${inCatalog ? "not all" : "(max-width:880px),(max-aspect-ratio:1/1)"}" srcset="assets/home/${mobile}.png">
-<img src="assets/home/${file}.png" alt="${alt}" fetchpriority="${n ? "low" : "high"}" draggable="false">
+<source media="${inCatalog ? "not all" : "(max-width:880px),(max-aspect-ratio:1/1)"}" srcset="assets/home/${mobile}.${n===1?"svg":"png"}">
+<img src="assets/home/${file}.${n===1?"svg":"png"}" alt="${alt}" fetchpriority="${n ? "low" : "high"}" draggable="false">
 </picture></div></div>`,
   )
   .join("");
