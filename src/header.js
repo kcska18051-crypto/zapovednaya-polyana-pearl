@@ -89,3 +89,30 @@
     if (!panel.contains(e.target) && !trigger.contains(e.target)) close(false);
   });
 })();
+
+(() => {
+  const bar = document.querySelector("header");
+  let pivot = 0;
+  function update() {
+    const y = Math.max(0, scrollY),
+      hidden = bar.classList.contains("away");
+    if (y > 64) bar.classList.add("compact");
+    else if (y < 14) bar.classList.remove("compact");
+    if (y < 65 || bar.querySelector("[aria-expanded=true]")) {
+      bar.classList.remove("away");
+      pivot = y;
+      return;
+    }
+    pivot = hidden ? Math.max(pivot, y) : Math.min(pivot, y);
+    if (hidden && pivot - y >= 48) {
+      bar.classList.remove("away");
+      pivot = y;
+    }
+    if (!hidden && y > 140 && y - pivot >= 72) {
+      bar.classList.add("away");
+      pivot = y;
+    }
+  }
+  update();
+  addEventListener("scroll", update, { passive: true });
+})();

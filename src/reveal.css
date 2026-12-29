@@ -1,0 +1,68 @@
+html {
+  scroll-padding-top: 76px;
+}
+body > header {
+  position: fixed;
+  z-index: 150;
+  transition:
+    height 0.32s ease,
+    color 0.3s,
+    transform 0.3s ease;
+}
+body > header:before {
+  content: "";
+  position: absolute;
+  inset: 0 -10vw;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(255, 253, 247, 0.91);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 1px 0 #153d3417;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+body > header .brandMark {
+  transition: width 0.32s ease;
+}
+body > header.compact {
+  height: 72px;
+  color: #123b30;
+  text-shadow: none;
+}
+body > header.compact:before {
+  opacity: 1;
+}
+body > header.compact .brandMark {
+  width: 56px;
+}
+body > header.compact .brandMark img {
+  filter: brightness(0.65);
+}
+body > header.compact nav button,
+body > header.compact aside > button,
+body > header.compact .callBrand {
+  filter: none;
+  color: #123b30;
+  text-shadow: none;
+}
+@media (max-width: 880px) {
+  html {
+    scroll-padding-top: 58px;
+  }
+  body > header.compact {
+    height: 56px;
+  }
+  body > header.compact .brandMark {
+    width: 43px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body > header,
+  body > header:before,
+  body > header .brandMark {
+    transition: none;
+  }
+}
+body > header.away:not(:has(:focus-visible)) {
+  transform: translateY(-105%);
+}
