@@ -170,7 +170,7 @@ dialog {
 #lines #linesTitle {
   margin: 0;
   padding: clamp(30px, 4vw, 76px) 5% clamp(22px, 2.6vw, 54px);
-  background: #fcfaf5;
+  background: #fff;
   font-size: clamp(32px, 3.8vw, 76px);
   letter-spacing: -.055em;
   line-height: 1.12;

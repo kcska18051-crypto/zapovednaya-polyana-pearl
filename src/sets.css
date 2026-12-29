@@ -149,7 +149,7 @@
   --pad: 6vw;
   min-height: 100svh;
   padding: 6.5vh var(--pad) 5vh;
-  background: #fffcf6;
+  background: #fff;
   color: #19382e;
 }
 .bundleHead,

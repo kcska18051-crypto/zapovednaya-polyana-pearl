@@ -169,7 +169,22 @@
     area.querySelector(".goodsDots").append(dot);
     return dot;
   });
+  function fitCards(){
+    const step=grid.children[1].offsetLeft-grid.children[0].offsetLeft;
+    Array.from(grid.children).slice(0,4).forEach((card,i)=>{
+      card.inert=i*step+card.offsetWidth>grid.clientWidth+1;
+    })
+  }
+  new ResizeObserver(fitCards).observe(grid);
+  function markTab(){
+    const tab=tabs[group];
+    tab.parentElement.style.setProperty('--tab-left',tab.offsetLeft+'px');
+    tab.parentElement.style.setProperty('--tab-width',tab.offsetWidth+'px');
+  }
+  const tabSize=new ResizeObserver(markTab);
+  tabs.forEach(tab=>tabSize.observe(tab));
   function draw(dir = 0) {
+    markTab();
     offset = (offset + dir + 4) % 4;
     tabs.forEach((t, i) => t.setAttribute("aria-selected", i === group));
     const outgoing = Array.from(grid.children).slice(0, 4);
@@ -208,16 +223,17 @@
       grid.append(a);
     }
 
+    fitCards();
     if (!animate) return;
     const timing = { duration: 560, easing: "cubic-bezier(.22,.72,.2,1)" };
     if (!dir) {
       Array.from(grid.children).forEach((card, i) =>
         card.animate(
           [
-            { opacity: 0, transform: "translateY(12px)" },
+            { opacity: 0, transform: "translateY(5px)" },
             { opacity: 1, transform: "none" },
           ],
-          { ...timing, delay: i * 50 },
+          { ...timing, duration: 390, fill:"backwards" },
         ),
       );
       return;
@@ -254,6 +270,7 @@
     });
   }
   function render(i) {
+    if(group===i)return;
     group = i;
     offset = 0;
     draw();
