@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="src/sets.css?v=2" />
     <script defer src="src/collection.js?v=2"></script>
     <link rel="stylesheet" href="src/brand.css" />
-    <link rel="stylesheet" href="src/header.css" />
+    <link rel="stylesheet" href="src/header.css?v=2" />
     <script defer src="src/header.js"></script>
   </head>
   <body>
@@ -54,7 +54,11 @@
               placeholder="Найти средство…"
               autocomplete="off"
             />
-            <button aria-label="Закрыть поиск">×</button>
+            <button aria-label="Закрыть поиск">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 5L19 19M19 5L5 19" />
+              </svg>
+            </button>
           </div>
           <div class="findResults" aria-live="polite"></div>
         </div>
