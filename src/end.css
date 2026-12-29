@@ -2,9 +2,9 @@
   background-color: #11332c;
   background-image:
     radial-gradient(
-      ellipse 74% 155% at 3% -8%,
-      rgba(165, 179, 122, 0.52),
-      rgba(122, 157, 112, 0.17) 54%,
+      ellipse 54% 118% at 3% -8%,
+      rgba(165, 179, 122, 0.35),
+      rgba(122, 157, 112, 0.10) 54%,
       transparent 84%
     ),
     linear-gradient(116deg, #1a4037 0%, #11332c 54%, #102f2a 83%, #153831 100%);
@@ -13,9 +13,9 @@
   #end {
     background-image:
       radial-gradient(
-        ellipse 114% 63% at 6% -6%,
-        rgba(165, 179, 122, 0.52),
-        rgba(122, 157, 112, 0.17) 59%,
+        ellipse 91% 49% at 6% -6%,
+        rgba(165, 179, 122, 0.35),
+        rgba(122, 157, 112, 0.10) 59%,
         transparent 90%
       ),
       linear-gradient(
@@ -54,7 +54,7 @@
   width: 100%;
   height: 100%;
   transform: scale(1.92);
-  filter: brightness(0) invert(95%) sepia(11%) saturate(360%) hue-rotate(345deg);
+  filter: brightness(0) invert(1) drop-shadow(0 0 0.18px white);
 }
 
 #end section {
