@@ -1,0 +1,156 @@
+#end {
+  background-color: #11332c;
+  background-image:
+    radial-gradient(
+      ellipse 58% 137% at 3% -8%,
+      rgba(165, 179, 122, 0.29),
+      rgba(122, 157, 112, 0.08) 54%,
+      transparent 84%
+    ),
+    linear-gradient(116deg, #1a4037 0%, #11332c 54%, #102f2a 83%, #153831 100%);
+}
+@media (max-width: 850px) {
+  #end {
+    background-image:
+      radial-gradient(
+        ellipse 114% 63% at 6% -6%,
+        rgba(165, 179, 122, 0.29),
+        rgba(122, 157, 112, 0.08) 59%,
+        transparent 90%
+      ),
+      linear-gradient(
+        152deg,
+        #1a4037 0%,
+        #11332c 57%,
+        #102f2a 85%,
+        #153831 100%
+      );
+  }
+}
+
+#end {
+  display: block;
+  color: #fffdf5;
+  padding: clamp(55px, 5vw, 98px) 5.55vw 32px;
+  font-size: clamp(16px, 1.18vw, 23px);
+}
+.endGrid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.77fr 0.94fr 1.55fr;
+  gap: 30px;
+}
+.endLogo {
+  width: 96px;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.endLogo img {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.92);
+  filter: brightness(0) invert(95%) sepia(11%) saturate(360%) hue-rotate(345deg);
+}
+#end section {
+  grid-row: span 2;
+  display: flex;
+  align-items: start;
+  gap: 15px;
+  flex-direction: column;
+}
+#end h3 {
+  margin: 0 0 10px;
+  font-size: 0.69em;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #d7e3ce;
+}
+#end a:hover,
+#end button:hover {
+  color: #dcebb4;
+}
+#end :focus-visible {
+  outline: 2px solid #fffbd9;
+}
+.contacts a:first-of-type {
+  font-size: 1.76em;
+  letter-spacing: -0.05em;
+}
+.contacts span {
+  font-size: 0.91em;
+  color: #d9e3d9;
+}
+.social {
+  display: flex;
+  gap: 9px;
+}
+.social button {
+  border: 1px solid #fff7;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.social svg {
+  fill: currentColor;
+  stroke: none;
+  width: 18px;
+}
+.legal {
+  display: flex;
+  justify-content: space-between;
+  margin-top: clamp(48px, 5vw, 88px);
+  border-top: 1px solid #fff3;
+  padding-top: 26px;
+  font-size: 0.85em;
+}
+@media (max-width: 1050px) {
+  .endGrid {
+    gap: 18px;
+  }
+  .social {
+    gap: 5px;
+  }
+  .social button {
+    width: 35px;
+    height: 35px;
+  }
+}
+@media (max-width: 850px) {
+  #end {
+    padding: 36px 6% 28px;
+  }
+  .endGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 12px;
+  }
+  .endLogo {
+    width: 72px;
+    grid-column: 1/-1;
+  }
+  #end section {
+    grid-row: auto;
+    gap: 12px;
+  }
+  .contacts,
+  .social {
+    grid-column: 1/-1;
+  }
+  .contacts a {
+    font-size: min(4.6vw, 17px);
+  }
+  .social {
+    gap: 12px;
+  }
+  .social button {
+    width: 44px;
+    height: 44px;
+  }
+  .legal {
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+    margin-top: 28px;
+  }
+}

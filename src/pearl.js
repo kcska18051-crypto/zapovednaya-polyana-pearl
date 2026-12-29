@@ -2,42 +2,24 @@ const q = (s) => document.querySelector(s);
 let i = 0;
 const data = [
   [
-    "Антивозрастной<br>уход за лицом",
-    "Дневной и ночной кремы для лица<br>и крем-гель для век",
+    "Уход за лицом<br><em>Every Skin</em>",
+    "Дневной и ночной кремы для зрелой кожи<br>и крем-гель для век",
   ],
   [
     "Крем-гель<br>для век",
     "Блефаро крем-гель Every Skin<br>для кожи вокруг глаз",
-    22.5,
-    47,
+    52.3,
+    48,
   ],
-  ["Пептидный<br>дневной крем", "Дневной уход за лицом<br>с пептидами", 47, 34],
+  ["Пептидный<br>дневной крем", "Дневной уход за лицом<br>с пептидами", 65, 28],
   [
     "Ночной крем<br>для лица",
     "Омолаживающий крем Every Skin<br>для вечернего ухода за кожей",
-    72,
-    34,
+    78.8,
+    37,
   ],
 ];
 const names = ["Вся серия", "Крем-гель для век", "Дневной крем", "Ночной крем"];
-data
-  .slice(1)
-  .forEach(([h, p, x, y], j) =>
-    q(".photo").insertAdjacentHTML(
-      "beforeend",
-      '<button aria-label="' +
-        names[j + 1] +
-        '" class=pick style="--x:' +
-        x +
-        "%;--y:" +
-        (y - 4) +
-        '%" onclick="product(i==' +
-        (j + 1) +
-        "?0:" +
-        (j + 1) +
-        ')"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></svg></button>',
-    ),
-  );
 let slide = 0,
   timer,
   paused = matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -90,7 +72,7 @@ const stories = [
   [
     "Every Skin",
     "Антивозрастной уход с эффектом ботокса",
-    "Дневной и ночной кремы для лица дополняют друг друга. Для нежной кожи вокруг глаз в серии есть отдельный крем-гель.",
+    "Дневной и ночной кремы для зрелой кожи дополняют друг друга. Для нежной кожи вокруг глаз в серии есть отдельный крем-гель.",
   ],
   [
     "Liposome",
@@ -153,8 +135,15 @@ fitStories();
 
 function schedule() {
   clearTimeout(timer);
-  if (!paused && !document.hidden && visible && !q("dialog").open && !i)
-    timer = setTimeout(() => go(1), 4000);
+  if (
+    !paused &&
+    !document.hidden &&
+    visible &&
+    !q("dialog").open &&
+    !i &&
+    q("#findPanel").inert
+  )
+    timer = setTimeout(() => go(1), 4800);
 }
 function toggle() {
   if (i) {
@@ -177,22 +166,69 @@ function statusButton() {
     "</svg>";
 }
 const slides = [
-  [...data[0], "Выбрать уход", "catalog()", "Every Skin"],
-  [
-    "Тоник<br>Liposome",
-    "Лёгкое распыление для ухода<br>за лицом после умывания",
-    "О тонике",
-    "details()",
-    "Liposome тоник",
-  ],
-  [
-    "Утро<br>Татьяны",
-    "В блоге — о привычках, с которых<br>начинается уход за кожей",
-    "Читать в блоге",
-    "story()",
-    "",
-  ],
+  {
+    style: "first",
+    file: "every",
+    mobile: "every-vertical",
+    alt: "Every Skin — крем-гель для век, дневной и ночной кремы",
+    copy: [...data[0], "Выбрать уход", "catalog()", "Every Skin"],
+  },
+  {
+    style: "spray",
+    file: "liposome",
+    mobile: "liposome-hand",
+    alt: "Тоник Liposome в руке",
+    copy: [
+      "Тоник для лица<br><em>Liposome</em>",
+      "Тоник с трипептидом меди<br>для ухода после умывания",
+      "О тонике",
+      "details()",
+      "Liposome тоник",
+    ],
+  },
+  {
+    style: "story",
+    file: "morning",
+    mobile: "morning-vertical",
+    alt: "Татьяна на утреннем солнце",
+    copy: [
+      "Утро<br><em>Татьяны</em>",
+      "О привычках, с которых начинается<br>мой утренний уход за кожей",
+      "Читать в блоге",
+      "story()",
+      "",
+    ],
+  },
 ];
+q("#frames").innerHTML = slides
+  .map(
+    (
+      { style, file, mobile, alt },
+      n,
+    ) => `<div class="scene ${style}"><div class="photo"><picture>
+<source media="(max-width:880px),(max-aspect-ratio:1/1)" srcset="assets/home/${mobile}.png">
+<img src="assets/home/${file}.png" alt="${alt}" fetchpriority="${n ? "low" : "high"}" draggable="false">
+</picture></div></div>`,
+  )
+  .join("");
+data
+  .slice(1)
+  .forEach(([h, p, x, y], j) =>
+    q(".photo").insertAdjacentHTML(
+      "beforeend",
+      '<button aria-label="' +
+        names[j + 1] +
+        '" class=pick style="--x:' +
+        x +
+        "%;--y:" +
+        (y - 4) +
+        '%" onclick="product(i==' +
+        (j + 1) +
+        "?0:" +
+        (j + 1) +
+        ')"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></svg></button>',
+    ),
+  );
 function details() {
   openPanel(
     "<h2>Тоник Liposome</h2>Тоник для лица во флаконе с распылителем. Найти на маркетплейсах" +
@@ -206,6 +242,7 @@ function story() {
 }
 function show(n, k = 0) {
   slide = n;
+  q("main").dataset.s = n;
   i = k;
   let box = q(".photo");
   box.classList.toggle("active", !!k);
@@ -224,7 +261,7 @@ function show(n, k = 0) {
         "product(0)",
         "Every Skin " + names[k],
       ]
-    : slides[n];
+    : slides[n].copy;
   q("article").innerHTML =
     "<div class=copy><h1>" +
     h +
@@ -237,7 +274,11 @@ function show(n, k = 0) {
     "</button>" +
     (term ? "<div class=shops>" + links(term) + "</div>" : "") +
     "</div></div>";
-  q("output").innerHTML = "0" + (n + 1) + "　<span>/　03</span>";
+  q("output").innerHTML =
+    String(n + 1).padStart(2, "0") +
+    "　<span>/　" +
+    String(slides.length).padStart(2, "0") +
+    "</span>";
   statusButton();
   schedule();
 }
@@ -245,7 +286,7 @@ function product(k) {
   show(0, k);
 }
 function go(d) {
-  show((slide + 3 + d) % 3);
+  show((slide + slides.length + d) % slides.length);
 }
 document.addEventListener("visibilitychange", schedule);
 new IntersectionObserver(
@@ -355,6 +396,26 @@ matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
     }
   },
 );
+new MutationObserver(schedule).observe(q("#findPanel"), {
+  attributes: true,
+  attributeFilter: ["inert"],
+});
+q("#end .stores").insertAdjacentHTML(
+  "beforeend",
+  links() +
+    '<a target="_blank" rel="noopener" href="https://market.yandex.ru/search?text=' +
+    encodeURIComponent("Заповедная поляна косметика") +
+    '">Яндекс Маркет</a>',
+);
+all("#end [data-pending]").forEach(
+  (el) =>
+    (el.onclick = () =>
+      openPanel(
+        "<h2>" +
+          el.dataset.pending +
+          "</h2><p>Демонстрационная версия. Ссылка пока не добавлена.</p>",
+      )),
+);
 q("dialog").onclose = schedule;
 show(0);
 let x, y;
@@ -376,6 +437,7 @@ q("main").ontouchend = (e) => {
 window.onkeydown = (e) => {
   if (
     visible &&
+    q("#findPanel").inert &&
     !q("dialog").open &&
     ["ArrowLeft", "ArrowRight"].includes(e.key)
   )

@@ -8,16 +8,18 @@
     />
     <title>Заповедная поляна — уход за кожей</title>
     <link rel="icon" type="image/svg+xml" href="assets/pearl/favicon.svg" />
-    <link rel="stylesheet" href="src/pearl.css?v=3" />
+    <link rel="stylesheet" href="src/pearl.css?v=home1" />
     <link rel="stylesheet" href="src/lines.css?v=aligned" />
     <link rel="stylesheet" href="src/goods.css?v=2" />
-    <script defer src="src/pearl.js?v=daylight"></script>
+    <script defer src="src/pearl.js?v=home1"></script>
     <script defer src="src/goods.js?v=3"></script>
     <link rel="stylesheet" href="src/sets.css?v=2" />
     <script defer src="src/collection.js?v=2"></script>
     <link rel="stylesheet" href="src/brand.css" />
     <link rel="stylesheet" href="src/header.css?v=5" />
     <script defer src="src/header.js?v=2"></script>
+    <link rel="stylesheet" href="src/banner.css" />
+    <link rel="stylesheet" href="src/end.css" />
   </head>
   <body>
     <header>
@@ -70,22 +72,7 @@
       </aside>
     </header>
     <main aria-label="Главные баннеры">
-      <div class="scene first">
-        <div class="macro"></div>
-        <div class="photo">
-          <img
-            src="assets/pearl/2A2A8055.jpg"
-            fetchpriority="high"
-            alt="Every Skin — крем-гель для век, дневной и ночной кремы"
-          />
-        </div>
-      </div>
-      <div
-        class="scene spray"
-        role="img"
-        aria-label="Распыление тоника Liposome"
-      ></div>
-      <div class="scene blog" role="img" aria-label="Портрет на солнце"></div>
+      <div id="frames"></div>
       <article></article>
       <div class="controls">
         <button aria-label="Назад" onclick="go(-1)">Назад</button
@@ -239,6 +226,78 @@
       </template>
     </div>
     <script defer src="src/blog.js?v=2"></script>
+    <footer id="end">
+      <div class="endGrid">
+        <div class="endLogo">
+          <img
+            src="assets/pearl/monogram.png"
+            loading="lazy"
+            alt="Заповедная поляна"
+          />
+        </div>
+        <section>
+          <h3>Компания</h3>
+          <a href="#lines">Каталог</a><a href="#brandStory">О бренде</a
+          ><button data-pending="Акции">Акции</button><a href="#blog">Блог</a>
+        </section>
+        <section class="stores"><h3>Где купить</h3></section>
+        <section class="contacts">
+          <h3>Контакты</h3>
+          <a href="tel:+79255132406">+7 925 513 24 06</a
+          ><a href="mailto:zapovednaya.polyana@yandex.ru"
+            >zapovednaya.polyana@yandex.ru</a
+          ><span>Москва, Новоясеневский проспект, вл. 7</span>
+        </section>
+        <div class="social">
+          <button
+            data-pending="ВКонтакте"
+            aria-label="ВКонтакте"
+            title="ВКонтакте"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M1 5.5h3.8C5 10 7 13.4 9 14.2V5.5h3.6v5c2.6-.3 4.3-3 5-5H21c-.5 2.9-2.2 5.2-4.1 6.3a11 11 0 0 1 5.3 6.7h-3.9c-.9-2.3-2.9-4.2-5.7-4.6v4.6C5.5 18.5 1.3 13.5 1 5.5Z"
+              />
+            </svg></button
+          ><button
+            data-pending="Telegram"
+            aria-label="Telegram"
+            title="Telegram"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M2.4 10.4 20.7 3q2.2-.7 1.8 1.6l-3.1 15.1q-.4 2-2 1l-7-5.1q-.6-.6.2-1.4l7.5-7q.3-.6-.5-.3L7.5 13.4l-5.1-1.5q-2.1-.7 0-1.5"
+              />
+            </svg></button
+          ><button data-pending="YouTube" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24">
+              <path
+                fill-rule="evenodd"
+                d="M1 12Q1 5.7 3.4 5.1Q12 4 20.6 5.1Q23 5.7 23 12Q23 18.3 20.6 18.9Q12 20 3.4 18.9Q1 18.3 1 12 M10 8.2v7.6l6-3.8Z"
+              />
+            </svg></button
+          ><button
+            data-pending="Одноклассники"
+            aria-label="Одноклассники"
+            title="Одноклассники"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              style="fill: none; stroke: currentColor; stroke-width: 2.6"
+            >
+              <circle cx="12" cy="6.5" r="4.1" />
+              <path d="M6 13Q12 17.2 18 13 M7.2 22L12 17L16.8 22" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© Заповедная поляна</span
+        ><button data-pending="Политика конфиденциальности">
+          Политика конфиденциальности
+        </button>
+      </div>
+    </footer>
     <dialog>
       <button aria-label="Закрыть" onclick="this.parentNode.close()">×</button>
       <div id="panel"></div>
