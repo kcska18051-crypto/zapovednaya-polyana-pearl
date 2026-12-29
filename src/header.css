@@ -63,7 +63,7 @@ header aside {
   box-shadow: 0 9px 24px #2334251c;
   border-radius: 20px;
   color: #153d34;
-  padding: 10px 16px;
+  padding: 10px 8px;
   max-height: 55svh;
   overflow: auto;
   font-size: 16px;
@@ -72,20 +72,39 @@ header aside {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 10px 0;
+  padding: 10px 12px;
+  border-radius: 15px;
+  transition: background-color .2s, padding-inline .2s;
   min-height: 44px;
 }
 .findResults button + button {
-  border-top: 1px solid #18342817;
+  margin-top: 2px;
 }
 .findResults small {
   display: block;
-  color: #5d675d;
-  margin: 6px 0;
+  color: #344c42;
+  margin: 6px 12px;
 }
-.findResults button:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .findResults button:hover {
+    background-color: #c9d8bc80;
+    color: #10382e;
+    padding-left: 17px;
+    padding-right: 7px;
+  }
+}
+.findResults button:focus-visible,
+.findResults button:active {
+  background-color: #c9d8bc80;
+  color: #10382e;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #findPanel:has(input:placeholder-shown) .findResults {
+    background: rgba(255, 252, 244, .76);
+    -webkit-backdrop-filter: blur(24px) saturate(110%);
+    backdrop-filter: blur(24px) saturate(110%);
+    border: 1px solid #ffffffad;
+  }
 }
 .finding #findPanel {
   width: var(--field);
@@ -156,5 +175,5 @@ header aside {
   color: #173b32;
 }
 @media (prefers-reduced-motion: reduce) {
-  .findField { transition: none; }
+  .findField, .findResults button { transition: none; }
 }
