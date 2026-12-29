@@ -53,8 +53,15 @@
 
   const arrows = q("#goods .goodsRail").cloneNode(true);
   track.after(arrows);
+  const photos = scenes.map(scene => scene.querySelector("img"));
+  function centerArrows() {
+    const photo = photos[current];
+    if (photo) arrows.style.setProperty("--line-photo-center", photo.getBoundingClientRect().height / 2 + "px");
+  }
   const dots = q("#lines .goodsDots");
   let current = 0;
+  const photoSize = new ResizeObserver(centerArrows);
+  photos.forEach(photo => photoSize.observe(photo));
   function select(i) {
     current = (i + scenes.length) % scenes.length;
     track.scrollTo({
@@ -98,7 +105,11 @@
   addEventListener("resize", markSection);
   new ResizeObserver(markSection).observe(q(".catalogBody"));
   function sync() {
-    current = Math.round(track.scrollLeft / track.clientWidth);
+    const next = Math.max(0, Math.min(scenes.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    if (next !== current) {
+      current = next;
+      centerArrows();
+    }
     markSection();
     dots.style.setProperty("--position", current);
     [...dots.children].forEach((b, i) =>

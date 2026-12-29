@@ -231,7 +231,6 @@
 }
 @keyframes arriveSet {
   from {
-    transform: translateY(18px);
     opacity: 0;
   }
 }

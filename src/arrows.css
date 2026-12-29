@@ -1,0 +1,60 @@
+/* Same geometry for product, story, gallery and journal navigation. */
+:root, :host {
+  --arrow-size: 44px;
+  --arrow-glyph: 24px;
+  --rail-edge: -22px;
+}
+@media (max-width: 980px) {
+  :root, :host {
+    --arrow-size: 38px;
+    --arrow-glyph: 22px;
+    --rail-edge: -7px;
+  }
+}
+
+:is(#goods, #lines, #bundles, .catalogBody main, #stage, .railNav, .journal)
+:is(.goodsRail button, .paging button, .slideNav button, #stage button, .railNav button:has(svg), .stories .arrows button) {
+  appearance: none;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  padding: 0;
+  line-height: 0;
+  flex: none;
+  border-radius: 50%;
+}
+:is(#goods, #lines, #bundles, #stage, .railNav, .journal, .slideNav)
+:is(.goodsRail button, .paging button, .slideNav button, #stage button, .railNav button, .stories .arrows button) > svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--arrow-glyph);
+  height: var(--arrow-glyph);
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+:is(#goods, #lines, #bundles) :is(.goodsRail, .paging) button {
+  position: relative;
+}
+:is(#goods, #lines, #bundles) :is(.goodsTrack nav.goodsRail, .setTrack .paging) {
+  left: var(--rail-edge);
+  right: var(--rail-edge);
+}
+.catalogBody main .slideNav button {
+  top: 50%;
+  translate: 0 -50%;
+}
+@media(max-width:980px){
+  :is(#goods, #lines, #bundles, #stage, .railNav) :is(.goodsRail button, .paging button, #stage button, .railNav button:has(svg))::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+  }
+}
+@media (min-width:981px) and (max-width:1200px){
+  .catalogBody {--rail-edge:-12px}
+}

@@ -117,7 +117,7 @@
       start = null;
     };
     box.ontouchend = (e) => {
-      if (full || !start) return;
+      if (!start) return;
       const t = e.changedTouches[0],
         dx = t.clientX - start.clientX,
         dy = t.clientY - start.clientY;

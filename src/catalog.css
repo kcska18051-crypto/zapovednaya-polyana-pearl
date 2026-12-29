@@ -388,7 +388,7 @@
   }
   #lines.catalogLines .goodsRail {
     top: auto;
-    bottom: 40vw;
+    bottom: var(--line-photo-center, 40vw);
     transform: translateY(50%);
   }
 }
