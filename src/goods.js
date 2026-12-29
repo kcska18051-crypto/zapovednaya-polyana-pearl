@@ -217,4 +217,8 @@
     { threshold: 0.06 },
   );
   observer.observe(grid);
+  window.productSearch = products.map(product => ({
+    label: product.brand + " · " + product.title,
+    open: () => preview(product)
+  }));
 })();

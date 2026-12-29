@@ -1,0 +1,122 @@
+header {
+  pointer-events: auto;
+  --field: clamp(238px, 21vw, 360px);
+}
+header aside {
+  position: relative;
+  gap: 0;
+}
+#findToggle {
+  transition: width .32s var(--ease);
+  width: 44px;
+  height: 44px;
+  margin-left: 18px;
+  justify-content: flex-end;
+  display: flex;
+  align-items: center;
+}
+#findPanel {
+  width: 0;
+  opacity: 0;
+  transition:
+    width 0.32s var(--ease),
+    opacity 0.22s;
+}
+.findField {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid currentColor;
+  overflow: hidden;
+}
+.findField input {
+  border: 0;
+  background: none;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 6px;
+  font-size: 16px;
+  color: inherit;
+}
+.findField input::-webkit-search-cancel-button {
+  display: none;
+}
+.findField button {
+  font-size: 25px;
+  min-width: 38px;
+  height: 44px;
+}
+.findResults {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: var(--field);
+  background: #fffcf8;
+  box-shadow: 0 9px 24px #2334251c;
+  border-radius: 8px;
+  padding: 10px 16px;
+  max-height: 55svh;
+  overflow: auto;
+  font-size: 16px;
+}
+.findResults button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 0;
+  min-height: 44px;
+}
+.findResults button + button {
+  border-top: 1px solid #18342817;
+}
+.findResults small {
+  display: block;
+  color: #5d675d;
+  margin: 6px 0;
+}
+.findResults button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.finding #findPanel {
+  width: var(--field);
+  opacity: 1;
+}
+.finding #findToggle {
+  visibility: hidden;
+  width: 0;
+  overflow: hidden;
+}
+.catalogTrigger {
+  min-height: 44px;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 950px) {
+  header .wide {
+    display: none;
+  }
+  header.finding nav,
+  header.finding .brandMark,
+  header.finding #findToggle {
+    display: none;
+  }
+  header.finding aside {
+    width: 100%;
+  }
+  header.finding #findPanel,
+  .findResults {
+    width: 100%;
+  }
+  .findField {
+    background: #fffdf7ee;
+    border-radius: 6px;
+    padding-left: 8px;
+  }
+  header .catalogTrigger {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #findToggle, #findPanel {
+    transition: none;
+  }
+}
