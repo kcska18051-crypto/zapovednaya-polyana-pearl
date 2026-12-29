@@ -171,7 +171,7 @@
   ];
   const grid = q("#assortment"),
     sort = q(".sortRow select"),
-    pages = q(".pages"),
+    pages = q(".rangePagination"),
     more = q("#loadMore");
   const money = (n) => n.toLocaleString("ru-RU") + " ₽";
   let page = 1,
@@ -222,9 +222,11 @@
     );
     more.hidden = expanded || page * 20 >= items.length;
     pages.replaceChildren();
+    if (expanded) return;
     for (let n = 1; n <= Math.ceil(items.length / 20); n++) {
       const button = document.createElement("button");
       button.textContent = n;
+      button.setAttribute("aria-label", "Страница " + n);
       if (n === page && !expanded) button.setAttribute("aria-current", "page");
       button.onclick = () => {
         page = n;

@@ -8,7 +8,7 @@
 }
 .sortRow,
 .modes,
-.pages,
+.rangePagination,
 .lineDetail,
 .linePhoto .quick {
   display: flex;
@@ -28,11 +28,11 @@
   max-width: 60%;
 }
 .modes,
-.pages {
+.rangePagination {
   gap: 5px;
 }
 .modes button,
-.pages button {
+.rangePagination button {
   display: grid;
   place-items: center;
   width: 38px;
@@ -43,7 +43,7 @@
   width: 19px;
 }
 .modes [aria-pressed="true"],
-.pages [aria-current],
+.rangePagination [aria-current],
 .modes button:hover {
   background: #e4ede0;
 }
@@ -141,7 +141,7 @@
 #loadMore[hidden] {
   display: none;
 }
-.pages {
+.rangePagination {
   margin: 25px 0;
 }
 #assortment[data-mode="list"] {
