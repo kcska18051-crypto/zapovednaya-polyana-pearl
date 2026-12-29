@@ -102,6 +102,9 @@
     rail = sets.querySelector("#setRail"),
     dots = sets.querySelector(".setDots"),
     navBtns = sets.querySelectorAll(".paging button");
+  navBtns.forEach(button => {
+    button.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>';
+  });
   const lists = [
     [
       "Пенка-мусс",
@@ -205,7 +208,10 @@
     }
   });
   rail.onscroll = progress;
-  new ResizeObserver(progress).observe(rail);
+  new ResizeObserver(() => {
+    rail.parentElement.style.setProperty("--center", kits[0].querySelector(".setPic").offsetHeight / 2 + "px");
+    progress();
+  }).observe(rail);
   progress();
   const appear = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) {
