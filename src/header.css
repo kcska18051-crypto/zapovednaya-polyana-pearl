@@ -177,3 +177,26 @@ header aside {
 @media (prefers-reduced-motion: reduce) {
   .findField, .findResults button { transition: none; }
 }
+
+header nav button, header aside > .wide, header .catalogTrigger {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+.mobileMenu {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 950px) {
+  header:not(.finding) .mobileMenu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 44px;
+    height: 44px;
+  }
+  #findToggle {
+    justify-content: center;
+    margin: 0;
+  }
+}

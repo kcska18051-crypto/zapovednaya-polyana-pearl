@@ -4,9 +4,8 @@
   const panel = header.querySelector("#findPanel");
   const input = panel.querySelector("input");
   const results = panel.querySelector(".findResults");
-  const compact = matchMedia("(max-aspect-ratio:1/1),(max-width:950px)");
-  header.querySelector(".catalogTrigger").onclick = () =>
-    compact.matches ? menu() : catalog();
+  header.querySelector(".catalogTrigger").onclick = () => catalog();
+  header.querySelector(".mobileMenu").onclick = () => menu();
   const entries = [
     ...library.map(([label], j) => ({ label, open: () => range(j) })),
     ...window.productSearch,
