@@ -1,29 +1,29 @@
 #end {
-  background-color: #11332c;
+  background-color: #484a23;
   background-image:
     radial-gradient(
       ellipse 54% 118% at 3% -8%,
-      rgba(165, 179, 122, 0.35),
-      rgba(122, 157, 112, 0.10) 54%,
+      rgba(240, 172, 64, 0.24),
+      rgba(205, 176, 72, 0.12) 54%,
       transparent 84%
     ),
-    linear-gradient(116deg, #1a4037 0%, #11332c 54%, #102f2a 83%, #153831 100%);
+    linear-gradient(116deg, #606028 0%, #484a23 54%, #353c21 83%, #424b28 100%);
 }
 @media (max-width: 850px) {
   #end {
     background-image:
       radial-gradient(
         ellipse 91% 49% at 6% -6%,
-        rgba(165, 179, 122, 0.35),
-        rgba(122, 157, 112, 0.10) 59%,
+        rgba(240, 172, 64, 0.24),
+        rgba(205, 176, 72, 0.12) 59%,
         transparent 90%
       ),
       linear-gradient(
         152deg,
-        #1a4037 0%,
-        #11332c 57%,
-        #102f2a 85%,
-        #153831 100%
+        #606028 0%,
+        #484a23 57%,
+        #353c21 85%,
+        #424b28 100%
       );
   }
 }

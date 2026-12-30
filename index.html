@@ -11,9 +11,9 @@
     <title>Заповедная поляна — уход за кожей</title>
     <link rel="icon" type="image/svg+xml" href="assets/pearl/favicon.svg" />
     <link rel="stylesheet" href="src/pearl.css?v=home1" />
-    <link rel="stylesheet" href="src/lines.css?v=milk1" />
+    <link rel="stylesheet" href="src/line-base.css" />
     <link rel="stylesheet" href="src/goods.css?v=soft1" />
-    <script defer src="src/pearl.js?v=soft1"></script>
+    <script defer src="src/pearl.js?v=rail1"></script>
     <script defer src="src/goods.js?v=soft1"></script>
     <link rel="stylesheet" href="src/sets.css?v=arrows" />
     <script defer src="src/collection.js?v=sections"></script>
@@ -21,10 +21,12 @@
     <link rel="stylesheet" href="src/header.css?v=5" />
     <script defer src="src/header.js?v=cat2"></script>
     <link rel="stylesheet" href="src/banner.css?v=soft1" />
-    <link rel="stylesheet" href="src/end.css?v=sage3" />
+    <link rel="stylesheet" href="src/end.css?v=olive1" />
     <link rel="stylesheet" href="src/reveal.css?v=1" />
   <link rel="stylesheet" href="src/video.css?v=portrait1">
   <link rel="stylesheet" href="src/arrows.css" />
+    <link rel="stylesheet" href="src/home-lines.css?v=type1">
+    <link rel="stylesheet" href="src/home-type.css">
   </head>
   <body>
     <header>
@@ -98,9 +100,22 @@
       </div>
       <div class="heroDots" role="group" aria-label="Выбрать баннер"></div>
     </main>
-    <section id="lines" class="lines" aria-labelledby="linesTitle">
-      <h2 id="linesTitle">Наши линейки</h2>
-      <div class="storyStack"></div>
+    <section id="lines" class="lines homeLines" aria-labelledby="linesTitle">
+      <div class="lineHeading">
+        <h2 id="linesTitle">Наши линейки</h2>
+        <div class="paperChoice" role="radiogroup" aria-label="Фон главной страницы">
+          <label><input type="radio" name="paper" value="white"><span>Белый</span></label>
+          <label><input type="radio" name="paper" value="beige" checked><span>Бежевый</span></label>
+        </div>
+      </div>
+      <div class="goodsTrack">
+        <div class="lineWindow"><div class="storyStack"></div></div>
+        <nav class="goodsRail" aria-label="Листать линейки">
+          <button aria-label="Предыдущая линейка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12H3M11 4l-8 8 8 8"/></svg></button>
+          <button aria-label="Следующая линейка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button>
+        </nav>
+      </div>
+      <div class="goodsDots"></div>
     </section>
     <section id="goods" aria-label="Подборки товаров">
       <div class="gtop">
@@ -135,7 +150,7 @@
 <div class="pairPhotos"><img loading="lazy" decoding="async" src="assets/brand/portrait0.jpg" alt="Женщина наносит крем на щёку"><img loading="lazy" decoding="async" src="assets/brand/liposome-open.jpg" alt="Текстура крема в открытой баночке Liposome"></div></section>
     <div id="blog">
       <template shadowrootmode="open">
-        <link rel="stylesheet" href="src/blog.css?v=soft1" />
+        <link rel="stylesheet" href="src/blog.css?v=type1" />
         <link rel="stylesheet" href="src/arrows.css" />
         <section class="journal" aria-label="Блог">
           <h2 class="blogHeading">Блог</h2>

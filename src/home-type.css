@@ -1,0 +1,28 @@
+/* Home typography. Dark photographs and solid buttons keep light lettering. */
+:root {
+  --home-heading: #19382e;
+  --home-text: #303030;
+}
+main[data-s="0"] .copy h1,
+#lines .storyText h2,
+#goods .gTabs button,
+#goods .tile .productName,
+#bundles .bundleHead h2,
+#bundles .kit .kitName,
+#brandStory .introPair h2,
+dialog:not(:has(.videoCover)) :is(h2,h3) {
+  color: var(--home-heading);
+}
+main[data-s="0"] .copy p,
+#goods .tile strong,
+#bundles .kit .setFoot :is(span,strong),
+#brandStory .introPair p,
+dialog:not(:has(.videoCover)) p {
+  color: var(--home-text);
+}
+/* Every Skin has an inline label color in the shared product template. */
+#goods .tile .brand,
+#bundles .kit .setLine {
+  color: var(--home-text) !important;
+}
+#goods .gTabs button[aria-selected="false"]:not(:hover) { opacity: .73; }

@@ -682,8 +682,8 @@
 }
 
 .journal {
-  --paper: white;
-  background: white;
+  --paper: var(--home-paper, white);
+  background: var(--home-paper, white);
   padding-top: 0;
 }
 .journal .spread {
@@ -749,3 +749,9 @@
 
 .journal h2.blogHeading{font:500 clamp(22px,2.45vw,42px)/1.24 Manrope,sans-serif;letter-spacing:-.04em;color:#19382e;border-bottom:1px solid #19382e24;padding-bottom:10px;margin-bottom:2vw}
 @media(max-width:760px){.journal h2.blogHeading{font-size:clamp(21px,6vw,27px);margin-bottom:20px}}
+
+.journal h2.blogHeading, .journal .bar h2, .journal .lead h3,
+.journal .stories .cardtitle { color: var(--home-heading, #19382e); }
+.journal .lead p, .journal .stories p, .journal .stories small {
+  color: var(--home-text, #303030);
+}

@@ -1,0 +1,19 @@
+.all {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  font-weight: 550;
+}
+.catalogue button {
+  width: 100%;
+  padding: 13px 0;
+  border-bottom: 1px solid #103f3926;
+  text-align: left;
+}
+dialog {
+  max-height: 85svh;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}

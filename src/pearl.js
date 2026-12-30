@@ -75,6 +75,12 @@ const scenes = !lines ? [] : stories.map(([name, title, copy], index) => {
  <img src="assets/lines/${photo}-story.${index===1?"svg":"png"}?v=daylight" loading="lazy" alt="Средства серии ${name}">`;
   el.querySelector("button").onclick = () =>
     name==="Liposome" ? location.assign("liposome.html") : openLine(library.findIndex(([label]) => label === name));
+  if (!inCatalog) {
+    // The clipped third image should be ready before the first swipe.
+    const image = el.querySelector("img");
+    image.fetchPriority = "low";
+    image.loading = "eager";
+  }
   lines.append(el);
   return el;
 });
@@ -84,42 +90,76 @@ function showStory(index) {
     q("#lines").scrollIntoView({block:"center",behavior:reducedStory.matches?"instant":"smooth"});
     return;
   }
-  const y =
-    lines.getBoundingClientRect().top +
-    scrollY +
-    scenes.slice(0, index).reduce((sum, s) => sum + s.offsetHeight, 0);
-  scrollTo({ top: y, behavior: reducedStory.matches ? "instant" : "smooth" });
+  selectHomeLine(index);
+  q("#lines").scrollIntoView({block:"center",behavior:reducedStory.matches?"instant":"smooth"});
 }
 function range(j) {
   if (!lines || document.body.classList.contains("fullCollection")) return location.assign(j===0 ? "liposome.html" : "catalog.html#s"+[1,0,2][j]);
   showStory(stories.findIndex(([name]) => name === library[j][0]));
 }
-function updateStories() {
-  const bounds = scenes.map((el) => el.getBoundingClientRect());
-  scenes.forEach((s, i) => {
-    const cover = bounds[i + 1]?.top ?? innerHeight;
-    s.inert =
-      cover < innerHeight * 0.48 && getComputedStyle(s).position === "sticky";
-    const t = Math.max(0, Math.min(1, bounds[i].top / innerHeight));
-    s.firstElementChild.style.transform = reducedStory.matches
-      ? "none"
-      : `translateY(${t * 70}px)`;
+function setupHomeLines() {
+  const dots = q("#lines .goodsDots");
+  const small = matchMedia("(max-width: 760px)");
+  let current = 0;
+  let animation;
+  const buttons = stories.map(([name], i) => {
+    const dot = document.createElement("button");
+    dot.setAttribute("aria-label", name);
+    dot.onclick = () => select(i);
+    dots.append(dot);
+    return dot;
   });
+  function mark() {
+    dots.style.setProperty("--position", current);
+    buttons.forEach((b,i) => b.setAttribute("aria-current", i === current));
+    scenes.forEach((card,i) => {
+      card.inert = (i-current+3)%3 >= (small.matches ? 1 : 2);
+    });
+  }
+  function select(index) {
+    const next = (index + scenes.length) % scenes.length;
+    if (next === current) return;
+    if (animation) { const finish = animation.onfinish; animation.onfinish = null; animation.cancel(); finish(); }
+    const forward = next === (current+1)%3;
+    current = next;
+    // One extra card keeps the trailing preview filled during the wrap.
+    const extra = scenes[forward ? (next+2)%3 : next].cloneNode(true);
+    extra.removeAttribute("id");
+    extra.inert = true;
+    extra.setAttribute("aria-hidden","true");
+    if (forward) lines.append(extra);
+    else lines.prepend(extra);
+    const step = lines.children[1].offsetLeft - lines.children[0].offsetLeft;
+    const frames = [{transform:"translateX(0)"},{transform:"translateX(-"+step+"px)"}];
+    function settle() {
+      extra.remove();
+      if (forward) lines.append(lines.firstElementChild);
+      else lines.prepend(lines.lastElementChild);
+      animation = null;
+      mark();
+    }
+    if (reducedStory.matches) return settle();
+    animation = lines.animate(forward ? frames : frames.reverse(), {
+      duration: 520, easing: "cubic-bezier(.22,.72,.2,1)"
+    });
+    animation.onfinish = settle;
+  }
+  q("#lines .goodsRail").querySelectorAll("button").forEach((button,i) => {
+    button.onclick = () => select(current+(i ? 1 : -1));
+  });
+  let start;
+  lines.addEventListener("touchstart", e => {start=e.touches[0]}, {passive:true});
+  lines.addEventListener("touchend", e => {
+    if (!start) return;
+    const end=e.changedTouches[0], dx=end.clientX-start.clientX;
+    if (Math.abs(dx)>Math.max(32, Math.abs(end.clientY-start.clientY))) select(current+(dx<0?1:-1));
+    start=null;
+  });
+  small.addEventListener("change",mark);
+  mark();
+  return select;
 }
-function fitStories() {
-  scenes.forEach(
-    (s) =>
-      (s.style.position = s.offsetHeight > innerHeight + 1 ? "relative" : ""),
-  );
-  updateStories();
-}
-if (lines && !inCatalog) {
-  addEventListener("scroll", updateStories, { passive: true });
-  addEventListener("resize", fitStories);
-  reducedStory.addEventListener("change", fitStories);
-  document.fonts.ready.then(fitStories);
-  fitStories();
-}
+const selectHomeLine = lines && !inCatalog ? setupHomeLines() : null;
 
 function schedule() {
   clearTimeout(timer);
