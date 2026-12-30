@@ -237,7 +237,7 @@
     }
 
     fitCards();
-    if (!animate) return;
+    if (!animate || !outgoing.length) return;
     const timing = { duration: 560, easing: "cubic-bezier(.22,.72,.2,1)" };
     if (!dir) {
       Array.from(grid.children).forEach((card, i) =>
@@ -326,7 +326,14 @@
   const observer = new IntersectionObserver(
     ([entry]) => {
       if (entry.isIntersecting) {
-        area.classList.add("seen");
+        if (!full && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          Array.from(grid.children).forEach((card, i) => {
+            card.animate(
+              [{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0 0" }],
+              { duration: 720, delay: i * 55, easing: "ease-out", fill: "backwards" },
+            );
+          });
+        }
         observer.disconnect();
       }
     },

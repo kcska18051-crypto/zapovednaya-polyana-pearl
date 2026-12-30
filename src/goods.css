@@ -60,14 +60,6 @@
   flex-direction: column;
   min-width: 0;
 }
-#goods.seen .tile {
-  animation: lift 0.68s var(--ease) var(--delay) backwards;
-}
-@keyframes lift {
-  from {
-    opacity: 0;
-  }
-}
 .imageBox {
   position: relative;
   width: 100%;
@@ -447,9 +439,6 @@ dialog:has(.detail) > button {
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  #goods.seen .tile {
-    animation: none;
-  }
   .gTabs button:after,
   .readMore svg {
     transition: none;

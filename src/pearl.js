@@ -184,6 +184,18 @@ if (q("#frames")) q("#frames").innerHTML = slides
 </picture></div></div>`,
   )
   .join("");
+// Fade each picture once, even when it arrives after the headline.
+for (const image of document.querySelectorAll("#frames .scene img")) {
+  if (reducedStory.matches) break;
+  image.classList.add("preparing");
+  const reveal = () => image.classList.remove("preparing");
+  const ready = () => image.closest(".current") && image.decode ? image.decode().then(reveal, reveal) : reveal();
+  if (image.complete) ready();
+  else {
+    image.addEventListener("load", ready, { once: true });
+    image.addEventListener("error", reveal, { once: true });
+  }
+}
 function details() {
   location.assign("toner.html");
 }
